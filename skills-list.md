@@ -25,6 +25,7 @@
 | `grill-with-docs` | 拷问式访谈（设计树 + 前沿 + 轮次），结晶了按落点沉淀文档 |
 | `plain-todo` | 白话讲清一项待办再执行（`/plain-todo`）；与 grill 分工：grill 对齐需求，本项推进清单 |
 | `project-docs` | 项目术语表、ADR、蓝图、人读 README、文档地图、待办方向、最小视图 |
+| `project-refactor` | 按文档、旧源码或第三方源码审查重构 / 复现取用：先钉对照点、两条线分开报；已能跑的不擅自删 |
 
 ## 工具
 
