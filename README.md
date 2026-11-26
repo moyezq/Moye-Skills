@@ -10,7 +10,7 @@ Markdown 为主 · 无运行时依赖 · 目录联接共用一份正文 · 个�
 
 ## 介绍
 
-Agent Skill 是给 AI 读的规范：命中任务时它被读进上下文，替掉每次重讲一遍的口头约定。本仓把这些规范按作用域拆成 13 份，每份只管一层——会话怎么开场、代码怎么写、文档落在哪、需求怎么问清。
+Agent Skill 是给 AI 读的规范：命中任务时它被读进上下文，替掉每次重讲一遍的口头约定。本仓把这些规范按作用域拆开，每份只管一层——会话怎么开场、代码怎么写、文档落在哪、需求怎么问清。
 
 三端共用靠**目录联接**，不是拷贝：`setup.ps1` 把 Cursor / dsh / Codex 各自的个人 skills 目录指向本仓 `skills/`，所以只有一份正文，改一处三端同时生效。
 
@@ -20,6 +20,7 @@ Agent Skill 是给 AI 读的规范：命中任务时它被读进上下文，替�
 | `python-standard-coding` | Python 写法与落盘：风格、类型、函数、容器、性能、脚本、一次请求探测、多文件目录 | Python 风格与目录随对话漂 |
 | `python-testing` | 先选定测试边界，再写进 spec，最后按一条用户路径写 pytest | 测试写了也不知道该测哪一层 |
 | `project-docs` | 项目文档：术语表、ADR、人读 README、文档地图、最小视图 | 术语和决策没有落点，反复问同一件事 |
+| `web-production-pack` | 特定项目才遵循的生产 Web 约束包；未点名不用 | 个人仓被套上双 Token / Nginx 红线 |
 | `grill-with-docs` | 拷问式访谈：按轮次只问当前前沿能答的，边问边沉淀文档 | 需求没对齐就开写，返工 |
 | `plain-todo` | 用白话把一项待办讲清再执行 | 待办含糊，动手后才发现没想清 |
 | `playwright-cli` | 自己启动 Chromium 做自动化测试：点击填表、快照、走查、生成 Playwright 测试 | 本仓界面验收只能靠人截图描述 |
@@ -49,6 +50,8 @@ powershell -ExecutionPolicy Bypass -File .\setup.ps1
 | `CODEX_SKILLS` | Codex 扫用户级 skill 的目录 | `%USERPROFILE%\.agents\skills` |
 
 `setup.ps1` 把这三个目录各做成指向本仓 `skills/` 的**目录联接**（同名目录已存在就先备份成 `<名字>.bak-<日期>`；联接指向别处则重建）。某个产品没装就把它留空，那一项会被跳过。看到 `ok <产品目录> -> <本仓>\skills` 就是接上了，然后**重启 Cursor / dsh**——目录联接只在启动时读一次。
+
+dsh 还附带一步：`DSH_SKILLS` 配了、且 `~/.dsh`（或 `$env:DSH_HOME`）存在时，脚本会把 [templates/dsh-agents.md](templates/dsh-agents.md) 写进 `~/.dsh/AGENTS.md`，内容是「默认用中文思考和回答」的语言偏好，含例外清单。该文件已存在时只追加这一段（带 `<!-- dsh-cn-language -->` 标记），重复跑不会重复追加；写不进去只打印一行 `skip`，不影响目录联接。
 
 验收：新开一个对话，问「这段 Python 函数怎么抽」。`python-standard-coding` 应当被读到。
 
@@ -95,8 +98,9 @@ flowchart LR
 Moye-Skills/
 ├── README.md          # 你正在读的这份
 ├── setup.ps1          # 把三端个人 skills 目录联接到本仓 skills/
+├── templates/         # setup.ps1 写到各端的模板（dsh 的语言偏好正文）
 ├── .env.example       # 本机配置模板，复制成 .env 再填
-├── skills/            # 工作树：13 份 skill 的正文，三端共用
+├── skills/            # 工作树：skill 正文，三端共用
 ├── skills-list.md     # 薄索引：一行一个 skill
 ├── CONTEXT.md         # 术语表：本系统特有叫法的规范名称
 ├── docs/              # 内部说明，日常使用不必读

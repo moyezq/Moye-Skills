@@ -211,16 +211,19 @@ for item in items:
 
 - 脚本的输出终点是终端：用 `print`，前缀自带步号
 - 生产服务的输出终点是日志采集系统：用项目已有的 logger，不新造 logging 配置
+- 服务日志不打印密钥、密码、Token 原文；用 `%s` 占位，只打业务 ID
 
 ```python
 # ✅ 正确
 print("[2] 已写入 data/result/step2_detail.json")   # 脚本
 logger.warning("处理订单 %s 失败", order_id)          # 服务
+logger.info("签发完成 user_id=%s", user_id)
 
 # ❌ 错误
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
 logging.info("[2] 已写入 data/result/step2_detail.json")   # 脚本里配了一整套 logging
 print(f"处理订单 {order_id} 失败")                          # 服务里绕过项目日志配置
+logger.info("token=%s", access_token)                       # 服务日志打令牌原文
 ```
 
 #### S8 文件读写显式 UTF-8；中文输出先设 `PYTHONUTF8=1`

@@ -23,8 +23,10 @@
 | Skill | 一句话 |
 |-------|--------|
 | `grill-with-docs` | 拷问式访谈（设计树 + 前沿 + 轮次），结晶了按落点沉淀文档 |
+| `research-survey` | 调研类文档：一文一问、通用先于特例、先看结论、来源可点 |
 | `plain-todo` | 白话讲清一项待办再执行（`/plain-todo`）；与 grill 分工：grill 对齐需求，本项推进清单 |
 | `project-docs` | 项目术语表、ADR、蓝图、人读 README、文档地图、待办方向、最小视图 |
+| `web-production-pack` | 特定项目才遵循的生产 Web 约束包（JWT / Nginx / 数据隔离等）；未点名不用（`/web-production-pack`） |
 | `project-refactor` | 按文档、旧源码或第三方源码审查重构 / 复现取用：先钉对照点、两条线分开报；已能跑的不擅自删 |
 
 ## 工具

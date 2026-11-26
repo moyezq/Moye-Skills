@@ -60,6 +60,14 @@ _Avoid_: 自定义 skill, 个人规范
 工作树顶层 skill：个人 skill 的增删改查（建 / 改 / 删 / 找）。入口 `SKILL.md` 认场景；细则在 `references/`。
 _Avoid_: self-skill-crud（旧名）
 
+**择入约束**：
+特定项目才遵循的生产 Web 红线，事实源是 `web-production-pack`。仓内 `AGENTS.md` 点名、用户点名或手打 `/web-production-pack` 才用；未点名当不存在。
+_Avoid_: 公司规范（当用来单指这份包时）, 通用固定板块, opt-in-web-production, code-principles（当用来指这份包时）
+
+**web-production-pack**：
+工作树顶层 skill：择入约束的正文。JWT 双 Token、Nginx 统一入口、功能数据隔离、缓存 / 对象存储 / 异步任务 / 容器与上云。个人项目、脚本、未点名的仓不用。
+_Avoid_: opt-in-web-production, 公司规范（当用来当 skill 名时）
+
 **knowledge-base-design**：
 工作树顶层 skill：Markdown 知识库的设计、查阅、整理与书写。入口 `SKILL.md`；写法框架在 `references/writing.md`。
 _Avoid_: self-notes-read（旧名）, 笔记库查阅
