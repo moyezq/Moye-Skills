@@ -2,7 +2,7 @@
 
 | Skill | 一句话 |
 |-------|--------|
-| `session-bootstrap` | 会话索引：开场七步（判 Agent / 系统 / skill 根目录、系统命令白名单、conda 环境、按 Agent 读 harness 操作规范）、全程约束、输出要求 |
+| `session-bootstrap` | 会话索引：开场八步（判 Agent / 系统 / skill 根目录、系统命令白名单、conda 环境、生产项目清单、按 Agent 读 harness 操作规范）、全程约束、输出要求 |
 | `session-tools` | 本轮会话三件事：自检（操作/token/skill 加载）、交接（写/接）、从本轮抽可迁移面试题 |
 
 ## Python 与项目
@@ -26,7 +26,7 @@
 | `research-survey` | 调研类文档：一文一问、通用先于特例、先看结论、来源可点 |
 | `plain-todo` | 白话讲清一项待办再执行（`/plain-todo`）；与 grill 分工：grill 对齐需求，本项推进清单 |
 | `project-docs` | 项目术语表、ADR、蓝图、人读 README、文档地图、待办方向、最小视图 |
-| `web-production-pack` | 特定项目才遵循的生产 Web 约束包（JWT / Nginx / 数据隔离等）；未点名不用（`/web-production-pack`） |
+| `web-production-pack` | 特定项目才遵循的生产 Web 约束包（JWT / Nginx / 数据隔离 / 改动入库）；开场读项目清单，路径命中或点名才用（`/web-production-pack`） |
 | `project-refactor` | 按文档、旧源码或第三方源码审查重构 / 复现取用：先钉对照点、两条线分开报；已能跑的不擅自删 |
 
 ## 工具
@@ -35,6 +35,7 @@
 |-------|--------|
 | `playwright-cli` | 自己启动 Chromium 做自动化测试：快照、走查、录屏、生成 Playwright 测试 |
 | `web-crawler` | 取当前页：先判匿名能不能进，再列已有会话；登录墙/反爬站接用户已登录 Chrome，一条 CDP 连接 |
+| `archify` | 项目原型图：按层拆 HTML、块写路径、交付 `docs/architecture/`；引擎在本 skill 目录 |
 
 ## Skill 自身
 

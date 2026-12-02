@@ -16,11 +16,11 @@ Agent Skill 是给 AI 读的规范：命中任务时它被读进上下文，替�
 
 | 能力（skill） | 做什么 | 不装会怎样 |
 |---|---|---|
-| `session-bootstrap` | 新对话开场七步：判当前 Agent、系统、skill 根目录、可用命令与 conda 环境，定这一轮的全局约束 | 每个会话都要重新交代工具与约定 |
+| `session-bootstrap` | 新对话开场八步：判当前 Agent、系统、skill 根目录、可用命令与 conda 环境、生产项目清单，定这一轮的全局约束 | 每个会话都要重新交代工具与约定 |
 | `python-standard-coding` | Python 写法与落盘：风格、类型、函数、容器、性能、脚本、一次请求探测、多文件目录 | Python 风格与目录随对话漂 |
 | `python-testing` | 先选定测试边界，再写进 spec，最后按一条用户路径写 pytest | 测试写了也不知道该测哪一层 |
 | `project-docs` | 项目文档：术语表、ADR、人读 README、文档地图、最小视图 | 术语和决策没有落点，反复问同一件事 |
-| `web-production-pack` | 特定项目才遵循的生产 Web 约束包；未点名不用 | 个人仓被套上双 Token / Nginx 红线 |
+| `web-production-pack` | 特定项目才遵循的生产 Web 约束包（含改动入库）；开场读项目清单，路径命中或点名才用 | 个人仓被套上双 Token / Nginx 红线 |
 | `grill-with-docs` | 拷问式访谈：按轮次只问当前前沿能答的，边问边沉淀文档 | 需求没对齐就开写，返工 |
 | `plain-todo` | 用白话把一项待办讲清再执行 | 待办含糊，动手后才发现没想清 |
 | `playwright-cli` | 自己启动 Chromium 做自动化测试：点击填表、快照、走查、生成 Playwright 测试 | 本仓界面验收只能靠人截图描述 |

@@ -21,11 +21,15 @@ _Avoid_: 拿它指工作树, 把它当 skills 仓根
 _Avoid_: 写进 README 的盘符路径
 
 **仓对齐**：
-要对技能仓做 git 时，按会话索引第 7 步读的那份 harness 文档（`agent-dsh.md` / `agent-cursor.md` / `agent-codex.md`）里的 Git 一节执行。不是开场动作，不是刷新环境卡。
+要对技能仓做 git 时，按会话索引第 8 步读的那份 harness 文档（`agent-dsh.md` / `agent-cursor.md` / `agent-codex.md`）里的 Git 一节执行。不是开场动作，不是刷新环境卡。生产项目清单内的仓按 `web-production-pack` 的 Git 节入库。
 _Avoid_: 开场对齐, 开场探测, 日探测
 
+**基准分支**：
+该仓当前开发和生产所依据的那条 git 分支。名字写在仓根 `AGENTS.md`；没写就问。开分支、合并、直推都以它为准。
+_Avoid_: 把 origin/HEAD 或 main 默认当生产, 主线（未定义时）
+
 **会话索引**：
-新对话开场必须加载的那一份 skill（`session-bootstrap`）。它是开场步骤、进程级硬约束、个人 skills 命令清单的同一份正文。开场读这一份。各 harness 的操作规范在 `session-bootstrap/` 下按 `AGENT` 各一份：`agent-dsh.md`、`agent-cursor.md`、`agent-codex.md`，开场第 7 步读对应那份。
+新对话开场必须加载的那一份 skill（`session-bootstrap`）。它是开场步骤、进程级硬约束、个人 skills 命令清单的同一份正文。开场读这一份。开场第 7 步读生产项目清单（`web-production-pack/scripts/_meta/projects.json`）。各 harness 的操作规范在 `session-bootstrap/` 下按 `AGENT` 各一份：`agent-dsh.md`、`agent-cursor.md`、`agent-codex.md`，开场第 8 步读对应那份。
 _Avoid_: 规范总览, 开场检查单, skills 总文档, session-tools, self-session-bootstrap（旧名）
 
 **session-tools**：
@@ -61,12 +65,12 @@ _Avoid_: 自定义 skill, 个人规范
 _Avoid_: self-skill-crud（旧名）
 
 **择入约束**：
-特定项目才遵循的生产 Web 红线，事实源是 `web-production-pack`。仓内 `AGENTS.md` 点名、用户点名或手打 `/web-production-pack` 才用；未点名当不存在。
+特定项目才遵循的生产 Web 红线，事实源是 `web-production-pack`。开场已读工作区生产项目清单，路径命中则用；仓内 `AGENTS.md` 点名、用户点名或手打 `/web-production-pack` 也用。清单外且未点名当不存在。
 _Avoid_: 公司规范（当用来单指这份包时）, 通用固定板块, opt-in-web-production, code-principles（当用来指这份包时）
 
 **web-production-pack**：
-工作树顶层 skill：择入约束的正文。JWT 双 Token、Nginx 统一入口、功能数据隔离、缓存 / 对象存储 / 异步任务 / 容器与上云。个人项目、脚本、未点名的仓不用。
-_Avoid_: opt-in-web-production, 公司规范（当用来当 skill 名时）
+工作树顶层 skill：择入约束的正文。JWT 双 Token、Nginx 统一入口、功能数据隔离、缓存 / 对象存储 / 异步任务 / 容器与上云、改动入库。适用项目名单在 `scripts/_meta/projects.json`，开场读一次。个人项目、脚本、技能仓、清单外且未点名的仓不用。
+_Avoid_: opt-in-web-production, 公司规范（当用来当 skill 名时）, git-change（旧名）
 
 **knowledge-base-design**：
 工作树顶层 skill：Markdown 知识库的设计、查阅、整理与书写。入口 `SKILL.md`；写法框架在 `references/writing.md`。
@@ -117,8 +121,12 @@ _Avoid_: 触发条件, 何时读
 _Avoid_: 外部文档（分析报告文头只写来源）, 知识库文
 
 **最小视图**：
-把项目、模块或代码文件收成能说清关键点的可视化。选型在 `project-docs` 的 `SHOW-FORMAT.md`。不是目标态蓝图（`architecture.md`）。
-_Avoid_: 状态图（当用来指这份产物时）, show-me, 架构图（口语落到文件仍叫最小视图）
+把项目、模块或代码文件收成能说清关键点的可视化。选型在 `project-docs` 的 `SHOW-FORMAT.md`。不是目标态蓝图（`architecture.md`），不是可点击 HTML 原型图。
+_Avoid_: 状态图（当用来指这份产物时）, show-me, 原型图
+
+**原型图**：
+用 `archify` 画出的、按层拆开可点击跳转的独立 HTML，交付在项目 `docs/architecture/`。整份 skill 目录自带引擎，拷走即可用。
+_Avoid_: 工作区 .archify, 把源码层和部署层画成一张
 
 **对照点**：
 审查或重构时这次跟什么比：项目文档、旧系统源码、旧系统同一页或同一接口、抓包或接口活样本、克隆下来的第三方源码里要对上的文件或函数。无效或没有可比差异就停。不按自己仓的 git 区间或某次 commit 来对照。

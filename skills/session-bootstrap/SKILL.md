@@ -39,7 +39,12 @@ description: 新对话第一条用户消息必须先读本 skill——开场硬�
    - ✅ 读卡上的 `conda_envs`
    - ❌ 因日期不是今天而开场跑 `conda_envs`
 
-7. **Harness 操作**：按第 2 步的 `AGENT`，读 `<skill根目录>` 下对应的一份，按它执行，别读别家那份：
+7. **生产项目清单**：读 `<skill根目录>/../web-production-pack/scripts/_meta/projects.json` 的 `roots`。各路径相对工作区根 `.env` 的 `WORKSPACE_ROOT`，不写盘符。不看日期，不开场探测。本轮要改的文件路径落在 `WORKSPACE_ROOT` + 某一 `roots` 下 → 按 `web-production-pack` 做（含 Git 入库）；不在清单里且用户未点名、仓内也未点名 → 当该包不存在。清单文件不存在 → 当空名单。要增删适用项目只改这份文件。
+
+   - ✅ 读卡上的 `roots`，对照本轮路径
+   - ❌ 因「确认目录还在」而开场列工作区；把技能仓、笔记库默认算进去
+
+8. **Harness 操作**：按第 2 步的 `AGENT`，读 `<skill根目录>` 下对应的一份，按它执行，别读别家那份：
 
    - `dsh` → `<skill根目录>/agent-dsh.md`
    - `cursor` → `<skill根目录>/agent-cursor.md`
@@ -52,9 +57,9 @@ description: 新对话第一条用户消息必须先读本 skill——开场硬�
 
    三端共用的三条先照这个：新建文件直接写；改已有文件先读再改；一个文件要改多处就一次改完，生成文件（`.d.ts`、绑定的模型声明、前端产物）不手改、改源头再重跑。
 
-开场只做这七步。其它正文：用到才读，读过不重读。
+开场只做这八步。其它正文：用到才读，读过不重读。
 
-**刷新环境卡**（开场七步之外）：用户点名刷新命令或 conda 名单、或卡文件不存在时才跑；开场不做。分别：
+**刷新环境卡**（开场八步之外）：用户点名刷新命令或 conda 名单、或卡文件不存在时才跑；开场不做。分别：
 
 ```powershell
 python -c "import sys; sys.path.insert(0, r'<skill根目录>/scripts'); import env_detect; env_detect.detect_and_save_commands()"
@@ -83,7 +88,7 @@ python -c "import sys; sys.path.insert(0, r'<skill根目录>/scripts'); import c
 - 密钥、密码、Token 只放服务端 `.env`（且不进 git）。不写进前端代码，不放进 localStorage / sessionStorage / IndexedDB / 可脚本读取的 cookie，也不经请求体从浏览器回传到后端。
   - ✅ `os.getenv("API_KEY")`；前端内存变量只持短期访问令牌
   - ❌ `localStorage.setItem("apiKey", ...)` 或把密钥写进 `VITE_` 变量
-- 写文件前先读要改的那个文件（具体做法见 §1 第 7 步对应的那份 harness 文档）。
+- 写文件前先读要改的那个文件（具体做法见 §1 第 8 步对应的那份 harness 文档）。
 
 ---
 

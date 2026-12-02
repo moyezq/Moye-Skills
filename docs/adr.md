@@ -8,7 +8,7 @@
 
 ## ADR-0002 · 2026-11-04 · 仓对齐只快进；用户说「同步」才 commit + push
 
-对技能仓做 git 时，落后且工作区干净则 `pull --ff-only`；用户说「同步」＝授权把全部改动 commit 一条（报文件清单与 message）并 `git push`；其余情况超前只问、分叉或 dirty 只报告。不自动 merge / rebase，没被要求时不 commit。按日历日缓存会拿到过期 skill；自动合并会把未审视的分叉写进工作树；攒下的改动该不该进历史由用户拍。何时执行见会话索引第 7 步读的那份 harness 文档里的 Git 一节。
+对技能仓做 git 时，落后且工作区干净则 `pull --ff-only`；用户说「同步」＝授权把全部改动 commit 一条（报文件清单与 message）并 `git push`；其余情况超前只问、分叉或 dirty 只报告。不自动 merge / rebase，没被要求时不 commit。按日历日缓存会拿到过期 skill；自动合并会把未审视的分叉写进工作树；攒下的改动该不该进历史由用户拍。何时执行见会话索引第 8 步读的那份 harness 文档里的 Git 一节。
 
 ## ADR-0003 · 2026-09-20 · skill 放在 skills/ 子目录
 
@@ -166,3 +166,21 @@ ADR-0025 之后 `project.md` 有十一条，其中六条各有更好的归属：
 公司级生产 Web 红线（JWT 双 Token、Nginx 统一入口、功能数据隔离、缓存 / 对象存储 / 异步任务、上云与容器清单）只对择入的仓成立，套到个人脚本或无登录页会误伤。决定：单独一份 `web-production-pack`，仓内 `AGENTS.md` 点名或用户点名才读。人人会闯的祸（破坏性 SQL、密钥进 git / 进前端存储）仍放开场约束和 Python 项目规则。
 
 否掉拆进 `python-standard-coding` / `react-standard-coding`：会把那些 skill 抬成「所有 Web 都必须双 Token」。否掉恢复 `code-principles` 式常驻跨语言清单：那份已退役（ADR-0028），每轮占固定上下文。否掉写进开场全程约束：开场只放跨任务且没有专门 skill 承接的规则。
+
+## ADR-0032 · 2026-11-27 · 改动入库并进生产 Web 包；开场读项目清单
+
+生产项目上的短分支、直推、合进基准分支、删短分支、中文说明，写进 `web-production-pack` 的 Git 节，不单独立一份 `git-change`。适用项目名单在 `web-production-pack/scripts/_meta/projects.json`（路径相对 `WORKSPACE_ROOT`）。开场第 7 步像读环境卡一样读一次这份名单，不探测；路径命中才套本包。仓内 `AGENTS.md` 点名或用户点名仍可套上清单外的仓。会话索引各 harness 的 Git 节仍只管命令怎么跑；技能仓「同步」仍走 ADR-0002。本仓基准分支名和禁碰分支仍写仓根 `AGENTS.md`。开场因此变成八步，harness 改为第 8 步读。
+
+否掉单独 `git-change`：触发面和本包是同一批生产项目，拆开会让人先找错入口。否掉把项目名写进 skill 正文：换目录只改清单文件。否掉开场读本包全文：只读短名单，命中再加载。否掉收编生态 git-workflow（永远开 PR、英文 Conventional Commit）：和云效实测相反。
+
+## ADR-0033 · 2026-12-02 · archify 改写收编进工作树，交付进项目 docs
+
+上游 `tt-a1i/archify` 原先以联接挂在 `skills/archify` → `preinstall/archify`。画图落在工作区 `.archify/`，总图把各层挤在一张里，块上没有仓库路径。决定：解开联接，把引擎整包复制进 `skills/archify/`，入口用本仓的话重写；源码原型图按层拆 HTML、块写路径、点进去跳转；交付到项目 `docs/architecture/`（没有 `docs/` 就建这一层）。删掉 `preinstall/archify` 后，本目录的 `bin/`、渲染器、schema 仍能出图。
+
+否掉继续当第三方联接：改入口等于改上游副本，下次取源会盖掉。否掉只中译 SKILL、引擎仍指 preinstall：删掉暂存区就画不了。否掉另开一个 wrapper skill：画图这件事已经归这个名字。
+
+## ADR-0034 · 2026-12-02 · archify 不检查、不提示上游更新
+
+本仓收编的 archify 按当前功能使用，不跟上游版本。`finalize` / `deliver` 不再请求 GitHub Pages 上的 manifest，Agent 入口不再读更新提示、不向用户提议升级。关掉的是这条外联和工作流，不是把检查器源码从目录里拆走。
+
+否掉继续默认检查、只靠环境变量关闭：漏设就会出网。否掉整包删掉 `check-update` 等文件：和 `finalize` 缠在一起，本轮不拆引擎。

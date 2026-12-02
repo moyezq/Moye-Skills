@@ -2,6 +2,11 @@
 
 问「为什么曾经那样 / 要不要复活」时读这一份；现行为什么在 [adr.md](adr.md)。按时间追加，不抄旧全文（全文留 git）。
 
+## 2026-11-27 · 改动入库曾经单独一份 git-change
+
+- **背景**：工作区怎么开短分支、直推、合进基准分支、删短分支、用中文写说明，曾单独一份 `git-change`；会话索引 harness 的 Git 节只管命令怎么跑。
+- **废弃原因**：这套约束只对生产 Web 项目成立，和 `web-production-pack` 是同一批仓。拆开会让人先找错入口。后继 ADR-0032。
+
 ## 2026-10-01 · 前端入口曾经是 self-frontend
 
 - **背景**：工作树顶层只留 `self-frontend`，下面收 `self-react` / `web-clone`；入口文件叫 `BODY.md`，避免 Cursor 递归扫描嵌套 `SKILL.md`。
