@@ -19,7 +19,7 @@ Agent Skill 是给 AI 读的规范：命中任务时它被读进上下文，替�
 | `session-bootstrap` | 新对话开场八步：判当前 Agent、系统、skill 根目录、可用命令与 conda 环境、生产项目清单，定这一轮的全局约束 | 每个会话都要重新交代工具与约定 |
 | `python-standard-coding` | Python 写法与落盘：风格、类型、函数、容器、性能、脚本、一次请求探测、多文件目录 | Python 风格与目录随对话漂 |
 | `python-testing` | 先选定测试边界，再写进 spec，最后按一条用户路径写 pytest | 测试写了也不知道该测哪一层 |
-| `project-docs` | 项目文档：术语表、ADR、人读 README、文档地图、最小视图 | 术语和决策没有落点，反复问同一件事 |
+| `project-docs` | 项目文档：术语表、ADR、目标架构、系统结构草稿、主流程、todo、人读 README | 术语和决策没有落点，反复问同一件事 |
 | `web-production-pack` | 特定项目才遵循的生产 Web 约束包（含改动入库）；开场读项目清单，路径命中或点名才用 | 个人仓被套上双 Token / Nginx 红线 |
 | `grill-with-docs` | 拷问式访谈：按轮次只问当前前沿能答的，边问边沉淀文档 | 需求没对齐就开写，返工 |
 | `plain-todo` | 用白话把一项待办讲清再执行 | 待办含糊，动手后才发现没想清 |
@@ -27,7 +27,7 @@ Agent Skill 是给 AI 读的规范：命中任务时它被读进上下文，替�
 | `web-crawler` | 取当前页：先判匿名能不能进，再列已有会话；登录墙/反爬站接用户已登录 Chrome | 会用空白浏览器反复撞登录墙，或把内置浏览器当成用户登录态 |
 | `skill-crud` | 个人 skill 的增删改查（建 / 改 / 删 / 找）与 skill 文本规范 | 改 skill 容易破坏单一事实源、漏改连带文件 |
 | `skill-analyse` | 把上游或本地的 skill 拆成 analyse 分析报告 | 想收编别人的 skill 时得自己啃源码 |
-| `session-tools` | 本轮会话自检、写交接文档、抽可迁移面试题 | 长会话丢了上下文，只能从头重讲 |
+| `session-tools` | 本轮会话自检、会话交接与项目交接、工程踩坑、抽可迁移面试题 | 长会话丢了上下文，只能从头重讲 |
 | `knowledge-base-design` | 知识库设计：查阅、整理、切篇与书写 Markdown 知识库（要配 `NOTES_ROOT`） | 笔记不按统一框架进库，沉淀不下来 |
 
 ## 快速开始

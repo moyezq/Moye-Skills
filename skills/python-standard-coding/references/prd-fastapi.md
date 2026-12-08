@@ -1,14 +1,14 @@
 # 生产标准的 FastAPI 服务
 
-会进产品链路的后端服务：层与模块怎么切、目录长什么样、接口怎么写、前后端同仓怎么放。调研、验证用的最小服务不走本文，见 [service.md](./service.md)。
+会进产品链路的后端服务：层与模块怎么切、目录长什么样、接口怎么写、前后端同一个仓库怎么放。调研、验证用的最小服务不走本文，见 [service.md](./service.md)。
 
-配置文件、`.env`、`scripts/`、启动文件命名、依赖这些通用规则在 [project.md](./project.md)，对本文仍然生效。文档（README、ADR、`architecture.md`、`pipelines.md`、`todo.md`、最小视图）归项目文档规范。
+配置文件、`.env`、`scripts/`、启动文件命名、依赖这些通用规则在 [project.md](./project.md)，对本文仍然生效。文档（README、ADR、`architecture.md`、`pipelines.md`、`todo.md`、系统结构草稿）归项目文档规范。
 
 完成标准：层与模块按数据流切、目录结构确定；接口落在模块的 `router.py` + `schema.py`；请求体是模型；启动文件只做四件事并写明 host 与 port；进程级资源在 `lifespan` 里建、路由从 `app.state` 取。
 
 ## 何时用
 
-**用**：新建或整理一个要上线的后端服务——纯后端，或前后端同仓。加模块、拆模块、改目录、加接口、写启动文件时。
+**用**：新建或整理一个要上线的后端服务——纯后端，或前后端同一个仓库。加模块、拆模块、改目录、加接口、写启动文件时。
 
 **不用**：调研用的最小服务，见 [service.md](./service.md)。单文件脚本，见 [script.md](./script.md)。只改函数内部或数据模型，见 [function.md](./function.md)。
 
@@ -22,7 +22,7 @@
 
 用这套分法，一个 RAG 系统自然会得到「离线（入库）」与「在线（问答）」两条链，每条链下面才是阶段、阶段下面是模块。具体叫什么名字随项目，**结构关系不变**。
 
-下面这棵树来自一套真实迭代出来的 RAG 项目（前后端同仓），只作**参考**：它带着那个项目的技术选型（`lancedb`、`bge-m3`、Vite）与当时的取舍，**别的项目不必照搬目录名，甚至别的 RAG 项目也不一定这么分**——要拿走的是它的分层分模块方式。
+下面这棵树来自一套真实迭代出来的 RAG 项目（前后端同一个仓库），只作**参考**：它带着那个项目的技术选型（`lancedb`、`bge-m3`、Vite）与当时的取舍，**别的项目不必照搬目录名，甚至别的 RAG 项目也不一定这么分**——要拿走的是它的分层分模块方式。
 
 ```plaintext
 README.md                  # 人读写法见邻域入口 README-FORMAT
@@ -49,21 +49,21 @@ online/                    # 架构层：在线问答链
   prompt/                  # 模块：提示组装
   generate/                # 模块：调用模型出答案
 embed/                     # 架构层：嵌入服务（独立进程，被离线与在线共用）
-web/                       # 前端（前后端同仓时才有）
+web/                       # 前端（前后端同一个仓库时才有）
   src/  package.json  vite.config.ts
 scripts/                   # 跑完就退出的入口（见 project.md 通用规则 3）
   backup/url_to_knowledge.py
 tests/
 ask_server.py              # 服务启动文件（多服务时按 服务名_server.py 命名）
 embed_server.py
-start_all.py               # 前后端一起起，只为少几步调试（见「前后端同仓」第 3 条）
+start_all.py               # 前后端一起起，只为少几步调试（见「前后端同一个仓库」第 3 条）
 requirements.txt
 main.py                    # 单服务项目才用这个命名
 ```
 
 - 这棵树里 `offline/` `online/` 是**按数据流的阶段**分的架构层，不是按技术类型分的。别建 `models/` `services/` `handlers/` 这种横切目录当架构层。
 - `embed/` 单独成层，是因为它被两条链共用、且是独立进程；被多层共用的东西才值得提出来当一层。
-- 前端目录名随项目（`web/`、`frontend/` 都行），**关键是后端与前端在仓库里各自有一块完整地盘**，见「前后端同仓」。
+- 前端目录名随项目（`web/`、`frontend/` 都行），**关键是后端与前端在仓库里各自有一块完整地盘**，见「前后端同一个仓库」。
 - 没有前端时，架构层直接放在仓库根目录下，不建 `backend/` 和 `frontend/`。
 
 ## 接口写在哪：`router.py` 与 `schema.py`
@@ -121,7 +121,7 @@ if __name__ == "__main__":
     uvicorn.run(app, host="0.0.0.0", port=8000)
 ```
 
-## 前后端同仓
+## 前后端同一个仓库
 
 前后端分离且归在同一仓库时读本节。通用规则仍生效。
 
@@ -134,7 +134,7 @@ web/                       # 前端一块地（目录名随项目：web/ 或 fro
   src/
   package.json
   vite.config.ts
-backend/                   # 后端一块地（前后端同仓时才需要这一级）
+backend/                   # 后端一块地（前后端同一个仓库时才需要这一级）
   rag/                     # 多服务时才有这一级「服务名」
     embedding/             # 架构层
       extract/             # 模块层

@@ -120,9 +120,21 @@ _Avoid_: 触发条件, 何时读
 技能仓 `analyse/<skill名>.md`：给人读的上游/本地 skill 拆解（简介、安装与命令、源码结构、核心原理、分步举例）。由用户触发的 `skill-analyse` 产出。不是笔记库，不是 `SKILL.md`。
 _Avoid_: 外部文档（分析报告文头只写来源）, 知识库文
 
-**最小视图**：
-把项目、模块或代码文件收成能说清关键点的可视化。选型在 `project-docs` 的 `SHOW-FORMAT.md`。不是目标态蓝图（`architecture.md`），不是可点击 HTML 原型图。
-_Avoid_: 状态图（当用来指这份产物时）, show-me, 原型图
+**结构说明**：
+把项目、模块或代码文件收成能说清关键点的可视化：模块边界、文件职责、数据流、一次改动的影响范围。交付走 `archify`，落盘在项目 `docs/architecture/`；只在对话里讲清可用伪代码、调用树或 Mermaid。讲的是现状，不是目标态蓝图（`architecture.md`），不是可交互仪表盘。
+_Avoid_: 最小视图（旧名）, overview, show-me, 状态图（当用来指这份产物时）
+
+**系统结构草稿**：
+`docs/system-draft.md`：模块边界还没定时用的认知框架——系统大概由哪几类服务组成、前端大概哪些页面、主要业务按页面怎么走、后端大概哪些模块。逐步增加，不一次写完。不是目标架构（`architecture.md`），不是需求规格。
+_Avoid_: design-draft（旧名）, 概要设计, 设计稿, 原型图
+
+**项目交接**：
+写给接手人的 `<项目名>项目.md`：这是什么、现在什么状态、代码在哪、怎么发版、出事看哪。与会话交接（本轮工作态，`docs/HANDOFF.md`）不同。格式在 `session-tools` 的 `references/project-handover.md`。
+_Avoid_: 交接文档（当用来指会话交接时）, 交接说明
+
+**工程踩坑**：
+这个项目业务流程里真实发生过的工程事故，一条一个完整事件、问答呈现，落在 `docs/engineering.md`。写法在 `session-tools` 的 `references/engineering.md`。不是 ADR，不是会话交接。
+_Avoid_: 问题记录, 故障日志, bug 记录
 
 **原型图**：
 用 `archify` 画出的、按层拆开可点击跳转的独立 HTML，交付在项目 `docs/architecture/`。整份 skill 目录自带引擎，拷走即可用。
