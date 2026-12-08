@@ -1,4 +1,4 @@
-# JS/TS SDK 与实仓探针
+# JS/TS SDK 与真实仓库探针
 
 另见 2026-11-17 的 [ts-pattern 真实项目验收](TS-REAL-PROJECT-ACCEPTANCE.md)：使用原锁文件安装的 TypeScript 5.9.2，逐文件/导入/范围/调用检查，并单独记录完整导航覆盖差距。
 
@@ -19,7 +19,7 @@ ARCHIFY_TEST_TYPESCRIPT_SDK=/path/to/typescript node --test test/ts-official-*.t
 | 5.9.3，模块锁定依赖 | 同上 | 83/83 |
 | 6.0.3，本机 VS Code 内置包 | 同上 | 83/83 |
 
-官方对照覆盖 25 个项目、26 个模块、23 个语法和 9 个定义候选场景，明细及差异政策见 [台账](TS-UPSTREAM-LEDGER.md)。首次跨版本复跑在 5.6.3 发现 8 个模块场景漏边：其 isExternalLibraryImport 标志也可用于仓内 #imports 和自身包导出。改为先核对实际捕获根和源码，三个 SDK 随后全部通过。最初失败输出属于修正前证据；SDK 范围仍只按这三个离散版本验证。
+官方对照覆盖 25 个项目、26 个模块、23 个语法和 9 个定义候选场景，明细及差异政策见 [台账](TS-UPSTREAM-LEDGER.md)。首次跨版本复跑在 5.6.3 发现 8 个模块场景漏边：其 isExternalLibraryImport 标志也可用于仓库里的 #imports 和自身包导出。改为先核对实际捕获根和源码，三个 SDK 随后全部通过。最初失败输出属于修正前证据；SDK 范围仍只按这三个离散版本验证。
 
 同进程版本替换、SDK 链接从 5.6.3 改到 6.0.3、从 src/ 查找祖先 SDK，以及严格回退策略，由 ts-sdk.test.mjs 另行验证。配置排除的选中源码进入推断项目，也必须使用支持的 SDK；显式 Archify 排除才会移除该源码。
 
@@ -48,6 +48,6 @@ node test/ts-real-repo-probe.mjs /path/to/vue /path/to/typescript 'packages/reac
 node test/ts-multi-repo-probe.mjs /path/to/vue /path/to/typescript-5.6.3 /path/to/typescript-6.0.3
 ```
 
-多版本构造将 Vue 的 reactivity/src 与 shared/src 复制到临时双包，分别接入真实 SDK 5.6.3 和 6.0.3。结果为 typescript@multi、两个 SDK 项目、29 文件、88 导入、734 调用、334 已归属调用、0 语法错误，schema/语义检查通过。它验证同仓多版本适配，不代表 Vue 原仓实际使用两个版本。
+多版本构造将 Vue 的 reactivity/src 与 shared/src 复制到临时双包，分别接入真实 SDK 5.6.3 和 6.0.3。结果为 typescript@multi、两个 SDK 项目、29 文件、88 导入、734 调用、334 已归属调用、0 语法错误，schema/语义检查通过。它验证同一仓库多版本适配，不代表 Vue 原仓库实际使用两个版本。
 
 Linux/macOS/Windows 的定向 CI 和 Linux 边界 SDK 对照已接入工作流。本机只验证 macOS，远端 CI 尚待提交后执行。未运行完整 TypeScript harness，也未验证补全、重构、完整类型检查或运行时派发。

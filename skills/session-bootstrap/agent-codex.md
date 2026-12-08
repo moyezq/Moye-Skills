@@ -28,19 +28,19 @@
 
 - 本地 `git commit` 可跑；本机当前要 `require_escalated` 才跑得动（原因见第 5 节）。
 - `git push` 已验：本地 bare remote 全链路；真实网络的 SSH（`ls-remote` / `fetch` / `push --dry-run`）与一次真实 `probe/*` 分支写入 + 删除都通过。HTTPS 无凭据时快速失败，不挂住。
-- `<仓根>` = `skills/` 的上一级（有 `.git` 的那层）。
+- `<仓库根目录>` = `skills/` 的上一级（有 `.git` 的那层）。
 - sandbox 默认无网络：第一次连 `github.com:22` 可能报 `Permission denied` 或连接失败，**这不是认证失败**。把同一命令申请网络权限后重跑，仍走 SSH。
 - 命令统一设 `GIT_TERMINAL_PROMPT=0`，SSH 用 `BatchMode=yes` 与 `ConnectTimeout=10`，避免等待交互口令；口令 / 密钥不可用时交用户终端，不自动切 PAT。
 
   ```powershell
   $env:GIT_TERMINAL_PROMPT = '0'
-  git -C "<仓根>" -c core.sshCommand="ssh -o BatchMode=yes -o ConnectTimeout=10" <fetch|pull --ff-only|push>
+  git -C "<仓库根目录>" -c core.sshCommand="ssh -o BatchMode=yes -o ConnectTimeout=10" <fetch|pull --ff-only|push>
   ```
 
-- **状态分派（三端共用）**：`git -C "<仓根>" status -sb` 首行是 `## 分支...上游 [ahead N, behind M]`，其后每行一个改动文件。没有 git / 不在仓库里 → 跳过用本地继续；有改动文件行 → 报 dirty 不结束（dirty 只挡 `pull`）；首行无上游 → 报无上游结束。`ahead>0` → 报领先并问是否 push；`behind>0` 且干净 → `pull --ff-only`；两者都>0 → 报分叉结束；都为 0 → 不说话。用户说「同步」＝授权 `commit` 一条并 `push`；没听到就只问。
+- **状态分派（三端共用）**：`git -C "<仓库根目录>" status -sb` 首行是 `## 分支...上游 [ahead N, behind M]`，其后每行一个改动文件。没有 git / 不在仓库里 → 跳过用本地继续；有改动文件行 → 报 dirty 不结束（dirty 只挡 `pull`）；首行无上游 → 报无上游结束。`ahead>0` → 报领先并问是否 push；`behind>0` 且干净 → `pull --ff-only`；两者都>0 → 报分叉结束；都为 0 → 不说话。用户说「同步」＝授权 `commit` 一条并 `push`；没听到就只问。
 - `commit` / `push` 仅用户明确要求时做，禁止 force，分叉只报告。
 - **要验证远端写路径**（例如怀疑凭据或远端配置）→ 只在 `probe/<时间戳>` 临时分支上做：`push --dry-run origin main:refs/heads/probe/<时间戳>` 零副作用（连得上、认证过、协商完，但不更新 ref）；真要写就去掉 `--dry-run`，写完立刻 `push origin --delete probe/<时间戳>`。不碰 `main`、不 force、不改 remote 配置。
-- 本轮改动路径落在开场第 7 步读到的生产项目清单目录下，且用户要开分支、合并、删短分支、写提交或合并说明时，按 `web-production-pack` 的 Git 节做。本文件只管在这个 Agent 里怎么跑 git 命令。技能仓「同步」仍走本节状态分派。
+- 本轮改动路径落在开场第 7 步读到的生产项目清单目录下，且用户要开分支、合并、删短分支、写提交或合并说明时，按 `web-production-pack` 的 Git 节做。本文件只管在这个 Agent 里怎么跑 git 命令。技能仓库「同步」仍走本节状态分派。
 
 ## 5. 权限与提权
 

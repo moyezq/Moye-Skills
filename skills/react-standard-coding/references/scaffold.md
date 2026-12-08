@@ -8,20 +8,20 @@
 
 **用**：仓库还没有本栈前端，或用户明确说「新建 React 项目」。
 
-**不用**：已有 `src/app/router.tsx`（已经搭过）。只加一个页面或组件。旧仓技术栈不一致时按全局 R11，不在这里推倒重来。
+**不用**：已有 `src/app/router.tsx`（已经搭过）。只加一个页面或组件。旧仓库技术栈不一致时按全局 R11，不在这里推倒重来。
 
 ## 目标目录
 
-1. 仓根已有 Python 后端痕迹（`pyproject.toml`、或 `main.py` 加 `requirements.txt` / `conf/`）→ 前端放 `frontend/`
-2. 仓根已有带 `react` 的 `package.json` → 就在仓根
-3. 其余 → 仓根（纯前端仓）
+1. 仓库根目录已有 Python 后端痕迹（`pyproject.toml`、或 `main.py` 加 `requirements.txt` / `conf/`）→ 前端放 `frontend/`
+2. 仓根已有带 `react` 的 `package.json` → 就在仓库根目录
+3. 其余 → 仓库根目录（纯前端仓库）
 
 ## 脚本只跑一次
 
-对本仓库、本会话，`scripts/scaffold.py` **只调用一次**。
+对这个项目、本会话，`scripts/scaffold.py` **只调用一次**。
 
 ```powershell
-python "<skill根目录>/scripts/scaffold.py" --project-root "<仓根>"
+python "<skill根目录>/scripts/scaffold.py" --project-root "<仓库根目录>"
 ```
 
 覆盖自动落点时才加 `--target frontend` 或 `--target root`。

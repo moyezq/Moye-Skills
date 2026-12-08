@@ -12,7 +12,7 @@
 
 ## 判据：它会不会进产品链路
 
-会——按 [prd-fastapi.md](./prd-fastapi.md) 分层、写接口；通用规则（配置文件、`.env`）见 [project.md](./project.md)。启动文件放仓根，容器、密钥、部署都要考虑。
+会——按 [prd-fastapi.md](./prd-fastapi.md) 分层、写接口；通用规则（配置文件、`.env`）见 [project.md](./project.md)。启动文件放仓库根目录，容器、密钥、部署都要考虑。
 
 不会——读本文。落盘是 `scripts/<名字>/` 一个目录：
 
@@ -22,10 +22,10 @@ scripts/<名字>/
 ├── probe_xxx.py      探针：固定用例、打印原文、退出码
 ├── pyproject.toml    本目录自己的依赖
 ├── .venv/            本目录自己的解释器
-└── models/           权重、缓存，不进仓
+└── models/           权重、缓存，不进仓库
 ```
 
-启动走 `uv run python serve_xxx.py`，不经仓根，也不 import 仓里其它包。环境、权重、服务、探针都在这一层，缺哪样就当场报错，不往别处找退路。
+启动走 `uv run python serve_xxx.py`，不经仓库根目录，也不 import 仓库里其它包。环境、权重、服务、探针都在这一层，缺哪样就当场报错，不往别处找退路。
 
 ## 先钉契约，再写服务
 

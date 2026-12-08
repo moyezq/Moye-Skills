@@ -4,7 +4,7 @@
 
 ## 1. 扫引用
 
-枚举着扫会漏：`grep` 一类的工具默认跳过隐藏文件与被 `.gitignore` 排除的目录，而本仓的 `.env.example` 与 `preinstall/` 正好是这两种。实测漏过——`preinstall/SOURCES.md` 里就有活指针。所以用一条全仓兜底扫：
+枚举着扫会漏：`grep` 一类的工具默认跳过隐藏文件与被 `.gitignore` 排除的目录，而这个项目的 `.env.example` 与 `preinstall/` 正好是这两种。实测漏过——`preinstall/SOURCES.md` 里就有活指针。所以用一条整个仓库兜底扫：
 
 ```powershell
 Get-ChildItem -Path . -Recurse -File -Force |
@@ -12,7 +12,7 @@ Get-ChildItem -Path . -Recurse -File -Force |
   Select-String -Pattern "<skill 名>"
 ```
 
-`-Force` 是必须的（不加深扫不到隐藏文件与被 `.gitignore` 排除的目录）。排除表里那三样是噪音源：`.git` 是版本库自身，`.idea/` 是编辑器元数据，`*-workspace/` 是临时产出目录——它们都会命中名字，但都不是仓里的引用。
+`-Force` 是必须的（不加深扫不到隐藏文件与被 `.gitignore` 排除的目录）。排除表里那三样是噪音源：`.git` 是版本库自身，`.idea/` 是编辑器元数据，`*-workspace/` 是临时产出目录——它们都会命中名字，但都不是仓库里的引用。
 
 命中的每一行都要归类，四类动作完全不同：
 
@@ -27,7 +27,7 @@ Get-ChildItem -Path . -Recurse -File -Force |
 
 被删目录**内部**的自指（`SKILL.md` 的 `name:`、脚本里写自己的名字、正文里的同目录路径）不列进清指针清单：它们随目录一起消失。但要确认其中的行为有没有替身——脚本写死的自指字符串若已在保留文件里改过名，行为不丢；没改就先把替身补上。
 
-顺带核实产品目录：`~\.dsh\skills`、`~\.cursor\skills`、`~\.agents\skills` 是指向本仓 `skills/` 的联接。删仓内目录即三端同时消失，**不要**去产品目录删——那会把联接本身拆掉。
+顺带核实产品目录：`~\.dsh\skills`、`~\.cursor\skills`、`~\.agents\skills` 是指向这个项目 `skills/` 的联接。删仓库里的目录即三端同时消失，**不要**去产品目录删——那会把联接本身拆掉。
 
 **完成标准**：每条命中都归了类，零命中的位置也逐个点名报出（列出来是为了复验时有对照），或明确报告「零引用」。
 
@@ -52,7 +52,7 @@ Select-String -Path CONTEXT.md,skills-list.md,README.md,.env.example -Pattern "<
 
 判据写成两半：活指针 删前 N 条 → 删后 **0** 条；记载类（`docs/adr.md`、`analyse/`、`*-workspace/`）删前条数 = 删后条数。
 
-为什么复验要收窄口径：`docs/adr.md` 的合并记载、`analyse/` 里指上游同名 skill 的段落本来就该留下。按全仓裸名字判零会让这条判据永远假红，下一轮就没人信它了。
+为什么复验要收窄口径：`docs/adr.md` 的合并记载、`analyse/` 里指上游同名 skill 的段落本来就该留下。按整个仓库裸名字判零会让这条判据永远假红，下一轮就没人信它了。
 
 **完成标准**：活指针真的归零，记载类一条不多一条不少，且清单里每条都指着落盘后的实际状态。
 

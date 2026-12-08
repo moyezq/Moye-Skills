@@ -7,7 +7,7 @@ description: >-
 
 # 分析 Skill 项目
 
-读一个 skill 仓（或含 `SKILL.md` 的目录），写出给人看的分析报告。范本：仓库根 `analyse/skill-context-doctor.md`。
+读一个 skill 仓库（或含 `SKILL.md` 的目录），写出给人看的分析报告。范本：仓库根 `analyse/skill-context-doctor.md`。
 
 ## 何时用 / 何时不用
 
@@ -15,7 +15,7 @@ description: >-
 
 **不用**：
 
-- 新建或改本仓个人 skill、删 skill、找上游 skill → `skill-crud`
+- 新建或改技能仓库个人 skill、删 skill、找上游 skill → `skill-crud`
 - 写 agent 会读的规范 / description → `skill-crud/references/style.md`
 - 写笔记库主题文 → `knowledge-base-design`
 - 从本轮开发抽面试题 → `session-tools`
@@ -24,7 +24,7 @@ description: >-
 
 ## 落盘
 
-默认写入技能仓根目录：
+默认写入技能仓库根目录：
 
 ```text
 analyse/<skill名>.md
@@ -41,7 +41,7 @@ analyse/<skill名>.md
 > 来源：https://github.com/org/repo
 ```
 
-无公开上游时写本地仓路径或省略该行。
+无公开上游时写本地仓库路径或省略该行。
 
 ---
 
@@ -51,7 +51,7 @@ analyse/<skill名>.md
 
 ### 标题下简介（两段）
 
-1. **功能段**：只写这个 skill 做什么、默认行为边界。不写本机副本路径、本仓版本号、本机目录。
+1. **功能段**：只写这个 skill 做什么、默认行为边界。不写本机副本路径、技能仓库版本号、本机目录。
 2. **背景段**（可选）：前身、从什么问题改成什么问题。另起一段，不塞进功能段。
 
 ### 1. 安装与命令
@@ -89,7 +89,7 @@ analyse/<skill名>.md
 
 ## 步骤
 
-1. 定位目标：用户点名的仓路径、GitHub URL，或当前打开的 skill 目录。
+1. 定位目标：用户点名的仓库路径、GitHub URL，或当前打开的 skill 目录。
 2. 读 README / `SKILL.md` / 入口与设计文档；需要时再读核心模块源码。事实以源码为准，README 只作线索。
 3. 按「报告骨架」起草；对照范本 `analyse/skill-context-doctor.md` 查缺漏（尤其举例是否分步、简介是否掺了本机信息）。
 4. 写入 `analyse/<skill名>.md`。聊天里只报：分析了谁、落在哪；不要把全文再贴一遍。
@@ -99,7 +99,7 @@ analyse/<skill名>.md
 ## 完成标准
 
 - 文头只有来源（或明确无上游）
-- 简介功能段无本机路径 / 本仓版本；背景另段
+- 简介功能段无本机路径 / 技能仓库版本；背景另段
 - 五块齐全：简介、安装与命令、源码结构、核心原理、分步举例
 - 举例按步骤写，含「判定后实际改什么」
 - 文件已写到约定落盘路径

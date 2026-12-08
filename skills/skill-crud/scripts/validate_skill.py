@@ -17,13 +17,13 @@
 
   判据差别（为什么 `scripts/` 只提醒）
     `references/`、`agents/`、`assets/` 是本 skill 自己要读的材料，指针断了 agent 就够不到，必须不过。
-    `scripts/` 常出现在散文里当「另一个项目的布局示例」（本仓 python-standard-coding 的 project 参考就那么写），
+    `scripts/` 常出现在散文里当「另一个项目的布局示例」（技能仓库 python-standard-coding 的 project 参考就那么写），
     它描述的不是本 skill 的资源，断了不影响本 skill 能不能跑，所以两处都找不到时只提醒。
     三类都先按本 skill 目录找，找不到再按父目录（`skills/` 根）下每个兄弟目录各试一次
-    `<兄弟目录>/<相对路径>`：本仓 ADR-0006 说「其它 skill 可以指向这些独立 skill」，
+    `<兄弟目录>/<相对路径>`：技能仓库 ADR-0006 说「其它 skill 可以指向这些独立 skill」，
     所以 `references/writing.md` 落在兄弟 skill 里不算断链。
 
-  一次实测（输入就是命令行参数；换目录结果会变。fixture 用完即删，不留在仓里）
+  一次实测（输入就是命令行参数；换目录结果会变。fixture 用完即删，不留在仓库里）
     在临时目录里建一个 `bad-skill`（四坑同踩）→ 期望四项都报 → 实测 4 项不过、退出码 1：缺 description、
       name `bad-skill-name` 与目录名不符、命令尾巴 /other-skill 与 name 不符、`references/nope.md` 不存在
       （这个路径在任何兄弟 skill 里都没有，跨 skill 兜底放不过它）。
@@ -194,7 +194,7 @@ def find_sibling_hit(skill_dir: Path, target: str) -> str:
     在兄弟 skill 目录里找同一个相对路径。
 
     功能：本 skill 里找不到时，按父目录（`skills/` 根）下每个兄弟目录各试一次
-    `<兄弟目录>/<相对路径>`；本仓 ADR-0006 允许 skill 之间互相指向，命中就不是断链。
+    `<兄弟目录>/<相对路径>`；技能仓库 ADR-0006 允许 skill 之间互相指向，命中就不是断链。
     应用场景：正文写 `references/writing.md` 而文件在兄弟 skill `knowledge-base-design` 里的那种指针。
     输入：skill_dir — 本 skill 目录；target — 已去两端空白的相对路径。
     输出：命中的兄弟目录名；一个都没命中返回空串。

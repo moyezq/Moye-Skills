@@ -41,20 +41,20 @@
 
 **克隆**：`git clone` 到 **5 分钟没有字节落地**就停，不试第二次。本机 github 直连不通是已知的（见 §8）——先按 §8 挂代理，或直接取 tarball（`https://codeload.github.com/<owner>/<repo>/tar.gz/refs/heads/<branch>`，比 clone 快且可断点续取），或请用户给。**不要 clone 失败后换 tarball、又换镜像连试**：每换一次都是几分钟，换之前先把"要什么、为什么要"说清。
 
-**远端**：`<仓根>` 指**仓库根**（`.git` 与 `.env` 都在那一层，不是 `skills/`）。默认走下面这条 PAT 形式：`-c credential.helper=` 去掉凭据助手，`-c $instead` 把 SSH 地址改写成 HTTPS。凭据助手或交互口令一介入就可能**挂死到超时**，所以不重试、不等待。（2026-10-08 复查：本机 SSH 免密可通时 `ls-remote` 5.9 秒就返回，「必挂死」不成立；按这条形式走仍然是对的。）`$pat` 读自 `<仓根>/.env` 的 `GITHUB_PAT`（不打印、不外传）：
+**远端**：`<仓库根目录>` 指**仓库根**（`.git` 与 `.env` 都在那一层，不是 `skills/`）。默认走下面这条 PAT 形式：`-c credential.helper=` 去掉凭据助手，`-c $instead` 把 SSH 地址改写成 HTTPS。凭据助手或交互口令一介入就可能**挂死到超时**，所以不重试、不等待。（2026-10-08 复查：本机 SSH 免密可通时 `ls-remote` 5.9 秒就返回，「必挂死」不成立；按这条形式走仍然是对的。）`$pat` 读自 `<仓库根目录>/.env` 的 `GITHUB_PAT`（不打印、不外传）：
 
 ```powershell
 $instead = "url.https://x-access-token:$pat@github.com/.insteadOf=git@github.com:"
-git -C "<仓根>" -c credential.helper= -c $instead <fetch|pull --ff-only|push>
+git -C "<仓库根目录>" -c credential.helper= -c $instead <fetch|pull --ff-only|push>
 ```
 
 `GITHUB_PAT` 缺失、失效，或写被远端拒绝时，把 `git push` 交给用户在**自己的终端**跑；同一轮报文件清单与 message。`-c $instead` 会把 token 拼进 URL——任何输出落进文档或发给用户前先 `-replace` 洗掉。
 
-**状态分派（三端共用）**：`git -C "<仓根>" status -sb` 首行是 `## 分支...上游 [ahead N, behind M]`，其后每行一个改动文件。没有 git / 不在仓库里 → 跳过用本地继续；有改动文件行 → 报 dirty 不结束（dirty 只挡 `pull`）；首行无上游 → 报无上游结束。`ahead>0` → 报领先并问是否 push；`behind>0` 且干净 → `pull --ff-only`；两者都>0 → 报分叉结束；都为 0 → 不说话。用户说「同步」＝授权 `commit` 一条并 `push`；没听到就只问。
+**状态分派（三端共用）**：`git -C "<仓库根目录>" status -sb` 首行是 `## 分支...上游 [ahead N, behind M]`，其后每行一个改动文件。没有 git / 不在仓库里 → 跳过用本地继续；有改动文件行 → 报 dirty 不结束（dirty 只挡 `pull`）；首行无上游 → 报无上游结束。`ahead>0` → 报领先并问是否 push；`behind>0` 且干净 → `pull --ff-only`；两者都>0 → 报分叉结束；都为 0 → 不说话。用户说「同步」＝授权 `commit` 一条并 `push`；没听到就只问。
 
 `commit` / `push` 仅用户明确要求时做，禁止 force，分叉只报告。要验证远端写路径（例如怀疑凭据或远端配置）时，只在 `probe/<时间戳>` 临时分支上做：`push --dry-run origin main:refs/heads/probe/<时间戳>` 零副作用；真要写就去掉 `--dry-run`，写完立刻 `push origin --delete probe/<时间戳>`。不碰 `main`、不 force、不改 remote 配置。
 
-本轮改动路径落在开场第 7 步读到的生产项目清单目录下，且用户要开分支、合并、删短分支、写提交或合并说明时，按 `web-production-pack` 的 Git 节做。本文件只管在这个 Agent 里怎么跑 git 命令。技能仓「同步」仍走本节状态分派。
+本轮改动路径落在开场第 7 步读到的生产项目清单目录下，且用户要开分支、合并、删短分支、写提交或合并说明时，按 `web-production-pack` 的 Git 节做。本文件只管在这个 Agent 里怎么跑 git 命令。技能仓库「同步」仍走本节状态分派。
 
 ## 5. 权限与提权
 
@@ -66,11 +66,11 @@ git -C "<仓根>" -c credential.helper= -c $instead <fetch|pull --ff-only|push>
 | **会话开始前就存在的子目录**（仓库树本身，含 `.git/`） | **被拒** | 可写 |
 | 工作区外（conda 环境目录、用户目录） | **被拒** | — |
 
-要落盘的活先看输出目录在哪一列：入库写 `data/`、`pytest` 写缓存、`git commit` 写 `.git/` 都落在第二列 → 切**完全权限**，或交用户终端。读取与 `write` / `edit` 工具不受这一列限制。（2026-10-08 实测：一个仓里 `.git/`、`skills/`、某个别的项目的 `tests/` 三个子树全被拒，工作区根可写可删；`pytest` 跑完仓里一个新 `.pyc` 都没有。）
+要落盘的活先看输出目录在哪一列：入库写 `data/`、`pytest` 写缓存、`git commit` 写 `.git/` 都落在第二列 → 切**完全权限**，或交用户终端。读取与 `write` / `edit` 工具不受这一列限制。（2026-10-08 实测：一个仓库里 `.git/`、`skills/`、某个别的项目的 `tests/` 三个子树全被拒，工作区根可写可删；`pytest` 跑完仓库里一个新 `.pyc` 都没有。）
 
 - 被拒的报错有两种写法——裸 `Access to the path … is denied`，或带 `[sandbox: file access denied under …]`：**按路径判自己在哪一列，不要按报错文案判，也不要去修文件权限**（两者都与 DACL、只读位、完整性标签无关，补完全控制不改变现象）。
 - `pip install` 写 conda 环境目录落在第三列。
-- **例外一（起局错）**：沙箱**给自己授不上写权**时报 `SetNamedSecurityInfoW failed (Win32 5): grantWrite(<路径>)`，连工作区根都写不了，症状是**裸 `Access denied`**、不带策略标记。**重试无用**——要起受限子会话，工作区放 `%TEMP%` 之类，别放仓内子树。
+- **例外一（起局错）**：沙箱**给自己授不上写权**时报 `SetNamedSecurityInfoW failed (Win32 5): grantWrite(<路径>)`，连工作区根都写不了，症状是**裸 `Access denied`**、不带策略标记。**重试无用**——要起受限子会话，工作区放 `%TEMP%` 之类，别放仓库里子树。
 - **例外二**：目录缺 `WRITE_OWNER` 时授权也落不下去；这一种才轮到修文件权限，但同一会话内补完不保证立刻生效（授权是起局时落的）。
 - 被拒时的两条路：把那条命令交给用户终端，或对**同一条命令**提权一次（一次一个批准）。
 - 批准提示关闭时会话里，提权请求会被直接拒；这时只走用户终端，不反复申请。工具输出里可能同时出现 `[sandbox: escalation available — retry this exact command once with sandbox_permissions …]`，别被它带着反复申请。
@@ -80,7 +80,7 @@ git -C "<仓根>" -c credential.helper= -c $instead <fetch|pull --ff-only|push>
 - 环境：受限子进程（`read-only` / `workspace-write`）；完全权限下没有这个问题
 - 场景：脚本要个落盘目录；用例要用 `tmp_path` / `tmpdir` / `tmp_path_factory`——报错栈落在 `_pytest/pathlib.py` 的 `os.scandir` 就是这一条
 - 操作：不用带 mode 的建法（`os.mkdir(p, 0o700)`、`tempfile.mkdtemp()`、`TemporaryDirectory()`、`tmp_path` 系）——它们建的目录创建者自己列不出、写不进、也删不掉（`WinError 5` / `EACCES`；补权限、修 ACL 都不解决）
-- 步骤：`(Path(tempfile.gettempdir()) / "<名字>").mkdir()`；pytest 里换成项目已有的目录夹具，没有就按这一行补一个；整仓测试都要 `tmp_path` 又没有这种夹具时，切完全权限跑
+- 步骤：`(Path(tempfile.gettempdir()) / "<名字>").mkdir()`；pytest 里换成项目已有的目录夹具，没有就按这一行补一个；整个仓库的测试都要 `tmp_path` 又没有这种夹具时，切完全权限跑
 
 ## 6. 长跑、后台与服务
 
@@ -131,8 +131,8 @@ git -C "<仓根>" -c credential.helper= -c $instead <fetch|pull --ff-only|push>
 
 - **权重不自己下**：沙箱里下载既慢又不可靠（单连接 0.6MB/s、CDN 会 `SSL EOF` / `IncompleteRead` 断流、`huggingface_hub` 的符号链接探测会因 `0o700`/chmod 被拒直接崩）。下不下、下到哪、用哪个量化版本，由用户定。
 - **重依赖不自己装**：`torch` 这类按 §3 先问；别默认 CPU 版，别为一次验证再建第二个完整环境（实测一个 CPU venv 3.3GB、HF 缓存里同一份权重被存两份 3.3GB）。
-- **先跑通最小闭环**：假端点 / `--self-test` / mock 先把请求、解析、统计跑通，再碰真实权重；环境问题堆着的时候不继续拉数据。
-- **结论落 `docs/`**（选型、实测数、为什么否），**探针脚本留 `scripts/`**（不带权重也能复跑 `--self-test`）；权重不进仓、不进工作区。
+- **先跑通最短路径**：假端点 / `--self-test` / mock 先把请求、解析、统计跑通，再碰真实权重；环境问题堆着的时候不继续拉数据。
+- **结论落 `docs/`**（选型、实测数、为什么否），**探针脚本留 `scripts/`**（不带权重也能复跑 `--self-test`）；权重不进仓库、不进工作区。
 - 判"这个尺寸值不值"时，延迟要在目标硬件上量；由 CPU 兜底量出来的延迟不能拿来否掉整条技术路线。
 
 ## 11. 任务列表（todo_write）

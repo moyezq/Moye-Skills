@@ -14,7 +14,7 @@ description: >-
 
 ## 何时用
 
-**用**：写或改 `.tsx` / `.ts` / `.css` 前端；新建 Vite React 项目；加页面、组件、路由、表单、请求；整理 `src/` 或 `frontend/`；给已有仓加符合本栈的新文件。
+**用**：写或改 `.tsx` / `.ts` / `.css` 前端；新建 Vite React 项目；加页面、组件、路由、表单、请求；整理 `src/` 或 `frontend/`；给已有仓库加符合本栈的新文件。
 
 **不用**：Next.js / Remix / Astro / RSC；React Native / PWA；整站复刻；类组件与 PropTypes；面试题与手写 React 内部；只改后端 Python / 项目文档、不动前端文件。
 
@@ -39,7 +39,7 @@ description: >-
 | 任务 | 读 |
 |------|-----|
 | 新建 Vite React 项目、第一次搭本栈 | [references/scaffold.md](./references/scaffold.md) |
-| 目录树、`@` 别名、`VITE_` 环境变量、同仓 `frontend/` | [references/project.md](./references/project.md) |
+| 目录树、`@` 别名、`VITE_` 环境变量、同一个仓库的 `frontend/` | [references/project.md](./references/project.md) |
 | 组件、Hooks、TS、导出与文件名、表单 | [references/write.md](./references/write.md) |
 | `http.ts`、Query 键工厂、Zustand | [references/data.md](./references/data.md) |
 | 嵌套路由、Outlet、懒加载、search params | [references/routes.md](./references/routes.md) |
@@ -144,11 +144,11 @@ useQuery({ queryKey: 'user-' + id, queryFn })
 
 路由懒加载才用 `Suspense`。Query 不开 suspense 模式。
 
-### R9 同仓把 `/api` 代理到后端；环境变量只以 `VITE_` 开头
+### R9 同一个仓库把 `/api` 代理到后端；环境变量只以 `VITE_` 开头
 
 ### R10 不改 `components/ui` 里 shadcn 生成的代码；要改就在外面包一层
 
-### R11 只约束新文件和本次改动的文件；不主动换旧依赖、不整仓迁移
+### R11 只约束新文件和本次改动的文件；不主动换旧依赖、不把整个仓库迁移
 
 ### R12 不开 React Compiler
 

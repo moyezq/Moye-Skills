@@ -1,9 +1,9 @@
 # -*- coding: utf-8 -*-
 """一次性搭好 Vite + React + TypeScript 本栈前端。
 
-功能：按仓根判断落点，创建 Vite 工程、安装锁死依赖、写入模板文件。每一步只跑一次，失败即退出并打印从失败步起的手搓命令。
-应用场景：react-standard-coding 的「新建项目」路径；Agent 对本仓库只调用本脚本一次。
-输入：--project-root 仓根；可选 --target frontend|root 覆盖自动落点。
+功能：按仓库根目录判断落点，创建 Vite 工程、安装锁死依赖、写入模板文件。每一步只跑一次，失败即退出并打印从失败步起的手搓命令。
+应用场景：react-standard-coding 的「新建项目」路径；Agent 对这个项目只调用本脚本一次。
+输入：--project-root 仓库根目录；可选 --target frontend|root 覆盖自动落点。
 输出：目标目录里可继续写业务的前端包；成功退出码 0，失败退出码 1。
 异常：目标已是本栈、pnpm 不在 PATH、任一步命令失败 → 打印剩余命令后 SystemExit(1)。
 """

@@ -4,7 +4,7 @@
 
 当前实现：提取器 revision **28**，调用模型 `js-ts-lexical-v6`，尚未发布。上游案例固定为 [TypeScript v6.0.3 / `050880ce59e30b356b686bd3144efe24f875ebc8`](https://github.com/microsoft/TypeScript/tree/050880ce59e30b356b686bd3144efe24f875ebc8)。VS Code 来源固定为 [`2c33b50b`](https://github.com/microsoft/vscode/tree/2c33b50b16c472efe58357d1d2a8a5414bc23fbf/extensions/typescript-language-features)。案例来源版本与实际比较的 SDK 分别记录。
 
-上游案例使用 [Apache License 2.0](https://github.com/microsoft/TypeScript/blob/v6.0.3/LICENSE.txt)。本仓只保留最小衍生输入和产品断言，没有复制完整运行器或 emit 基线。以下三层证据分别计数，不能相加称为上游完整测试通过数。
+上游案例使用 [Apache License 2.0](https://github.com/microsoft/TypeScript/blob/v6.0.3/LICENSE.txt)。这个项目只保留最小衍生输入和产品断言，没有复制完整运行器或 emit 基线。以下三层证据分别计数，不能相加称为上游完整测试通过数。
 
 ## 官方引擎直接对照：83 个场景
 
@@ -64,7 +64,7 @@ CI 输出：**6 项，匹配 4、有意保留差异 2、待修复 0、未判定 
 | 项目选项 | 配置项目采用官方解析结果，不强加 allowJs 或推断默认值；推断项目采用固定 VS Code 来源中的 Preserve/Bundler/ES2022/react-jsx 默认值。 |
 | SDK 与子树 | 向祖先查找实际安装版；记录物理 SDK 路径；支持同进程替换及重链接。 |
 | TS 5.6 external 标志 | #imports/自身包导出可能被标为 external library。内部边以实际根与选中源码判定，外部及 node_modules 仍不捕获。 |
-| CommonJS | 静态 self-require 可通过 schema；可见模块写入、对象逃逸、loader 别名/动态加载/缓存访问使目标保持未知。缓存规则可能降低覆盖，见实仓报告。 |
+| CommonJS | 静态 self-require 可通过 schema；可见模块写入、对象逃逸、loader 别名/动态加载/缓存访问使目标保持未知。缓存规则可能降低覆盖，见实际仓库报告。 |
 | 历史比较 | 源码增删可正常比较；SDK 数组重排不改变身份；共享文件的项目/选项/SDK 改变报告上下文变化。 |
 | 字符与大输入 | UTF-16 BOM 对齐 TypeScript；UTF-8 源 BOM 保留历史捕获坐标策略；适配器遍历不再依赖 AST 深度递归。 |
 

@@ -25,9 +25,9 @@ description: 新对话第一条用户消息必须先读本 skill——开场硬�
 
    - `dsh` 看加载时给的「Base directory for this skill」那行。
    - `cursor` 看 `available_skills` 里本文件 fullPath 的父目录。
-   - `codex` 看清单条目尾部的 `(file: r0/<名字>/SKILL.md)`，再用注入的全局 `Skill roots` 表把 `r0` 解析成真实路径（`r1`–`r6` 是 codex 自带的系统与插件 skill，不是本仓）。
+   - `codex` 看清单条目尾部的 `(file: r0/<名字>/SKILL.md)`，再用注入的全局 `Skill roots` 表把 `r0` 解析成真实路径（`r1`–`r6` 是 codex 自带的系统与插件 skill，不是技能仓库）。
 
-   别把它和**工作树**搞混：`%USERPROFILE%\.dsh\skills`、`%USERPROFILE%\.cursor\skills`、`%USERPROFILE%\.agents\skills` 都只是指向同一个工作树的目录联接，由本仓 `setup.ps1` 按根目录 `.env` 建立；`<skill根目录>` 是工作树下面**单个 skill** 的那一层。skill 只有这一份正文，读与写都落在 `<skill根目录>`。命令与路径随系统走，不写死盘符。
+   别把它和**工作树**搞混：`%USERPROFILE%\.dsh\skills`、`%USERPROFILE%\.cursor\skills`、`%USERPROFILE%\.agents\skills` 都只是指向同一个工作树的目录联接，由技能仓库 `setup.ps1` 按根目录 `.env` 建立；`<skill根目录>` 是工作树下面**单个 skill** 的那一层。skill 只有这一份正文，读与写都落在 `<skill根目录>`。命令与路径随系统走，不写死盘符。
 
 5. **系统命令白名单**：读环境卡 `<skill根目录>/scripts/_meta/env_card.json` 的 `commands`，本轮默认这些第三方命令可用。不看日期，不开场探测。不在清单里的命令不用，也不罗列缺什么。要增删探测项只改 `env_detect.py` 顶部的 `COMMANDS_TO_CHECK`。
 
@@ -39,10 +39,10 @@ description: 新对话第一条用户消息必须先读本 skill——开场硬�
    - ✅ 读卡上的 `conda_envs`
    - ❌ 因日期不是今天而开场跑 `conda_envs`
 
-7. **生产项目清单**：读 `<skill根目录>/../web-production-pack/scripts/_meta/projects.json` 的 `roots`。各路径相对工作区根 `.env` 的 `WORKSPACE_ROOT`，不写盘符。不看日期，不开场探测。本轮要改的文件路径落在 `WORKSPACE_ROOT` + 某一 `roots` 下 → 按 `web-production-pack` 做（含 Git 入库）；不在清单里且用户未点名、仓内也未点名 → 当该包不存在。清单文件不存在 → 当空名单。要增删适用项目只改这份文件。
+7. **生产项目清单**：读 `<skill根目录>/../web-production-pack/scripts/_meta/projects.json` 的 `roots`。各路径相对工作区根 `.env` 的 `WORKSPACE_ROOT`，不写盘符。不看日期，不开场探测。本轮要改的文件路径落在 `WORKSPACE_ROOT` + 某一 `roots` 下 → 按 `web-production-pack` 做（含 Git 入库）；不在清单里且用户未点名、仓库里也未点名 → 当该包不存在。清单文件不存在 → 当空名单。要增删适用项目只改这份文件。
 
    - ✅ 读卡上的 `roots`，对照本轮路径
-   - ❌ 因「确认目录还在」而开场列工作区；把技能仓、笔记库默认算进去
+   - ❌ 因「确认目录还在」而开场列工作区；把技能仓库、笔记库默认算进去
 
 8. **Harness 操作**：按第 2 步的 `AGENT`，读 `<skill根目录>` 下对应的一份，按它执行，别读别家那份：
 

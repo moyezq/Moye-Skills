@@ -213,7 +213,7 @@ def report_operations(events: list, turn: int) -> None:
     probe_deletes = [c for c in calls if c["name"] == "pwsh" and "Remove-Item" in c["arguments"] and "probe" in c["arguments"]]
     print(f"\n  -- 探针抖动：写 {len(probe_writes)} 次、删 {len(probe_deletes)} 次 --")
     if probe_deletes:
-        print("  删了又建就是纯抖动：反复要用的检查该落成仓里的一份，别每轮现写。")
+        print("  删了又建就是纯抖动：反复要用的检查该落成仓库里的一份，别每轮现写。")
 
 
 def report_tokens(session_path: Path) -> None:

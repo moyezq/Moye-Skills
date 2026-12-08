@@ -75,7 +75,7 @@
 
 - 正文 `docs/handoff/HANDOFF-<YYYY-MM-DD>-<slug>.md`，slug 取 2–4 个英文小写词
 - 指针 `docs/HANDOFF.md` —— 固定名，唯一入口，永远指向活着的那份正文
-- 非仓工作区（普通项目目录）→ 正文 `handoff/`，指针放工作区根 `HANDOFF.md`
+- 非仓库工作区（普通项目目录）→ 正文 `handoff/`，指针放工作区根 `HANDOFF.md`
 - 仓库已有交接约定 → 沿用已有的
 
 正文首行和指针文件里都写一句：`> 临时工作态，不是项目文档；长期规矩见 CONTEXT.md / docs/adr.md`。

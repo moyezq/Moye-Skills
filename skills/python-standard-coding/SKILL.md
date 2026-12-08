@@ -4,7 +4,7 @@ description: >-
   Python 写法与落盘的中文规范：风格与怎么跑、类型标注、函数签名与重构、容器选择、
   大输入与性能、单文件脚本、多文件目录、环境与依赖。写或改 .py、写脚本、抽函数或拆文件、
   定环境或装依赖、
-  补类型标注、改返回值形状、重构一段代码、新建或整理 Python 仓目录时查阅。
+  补类型标注、改返回值形状、重构一段代码、新建或整理 Python 仓库目录时查阅。
   测一条 API / URL、把 cURL 转成 requests、给某个服务写单接口探测，或给模型、外站接口起一个只听本机的最小验证服务时也查阅。
   封装调第三方 HTTP 的模块、按真实返回写分支时查阅。
 ---
@@ -38,7 +38,7 @@ description: >-
 | 封装调第三方 HTTP 的模块、按真实返回写分支 | [references/third-party-http.md](./references/third-party-http.md) |
 | 调研用的最小服务：单文件起 HTTP 服务、先钉契约、探针当验收 | [references/service.md](./references/service.md) |
 | 配置文件、`.env`、`scripts/` 落点、启动文件命名、`utils/`、先定模块清单、已有结构优先 | [references/project.md](./references/project.md) |
-| 生产服务：层与模块怎么切、目录树、router/schema、启动文件、`lifespan`、前后端同仓 | [references/prd-fastapi.md](./references/prd-fastapi.md) |
+| 生产服务：层与模块怎么切、目录树、router/schema、启动文件、`lifespan`、前后端同一个仓库 | [references/prd-fastapi.md](./references/prd-fastapi.md) |
 
 完成标准：命中「按任务读哪一块」的每一块，该块要求都做到。
 

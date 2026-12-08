@@ -1,6 +1,6 @@
 # 目录与工程配置
 
-命中「目录树、别名、环境变量、同仓 frontend/、加一个 feature」时读本文。新建项目先走 [scaffold.md](./scaffold.md)。
+命中「目录树、别名、环境变量、同一个仓库 frontend/、加一个 feature」时读本文。新建项目先走 [scaffold.md](./scaffold.md)。
 
 完成标准：新文件落在下表对应目录；一个 feature 具备 api / keys / hook / 页面；导入走 `@/`；前端环境变量以 `VITE_` 开头。
 
@@ -12,7 +12,7 @@
 
 ## 目录树
 
-结构只画这一次。纯前端仓把 `src/` 放仓根；前后端同仓把下面整棵放到 `frontend/`。
+结构只画这一次。纯前端仓库把 `src/` 放仓库根目录；前后端同一个仓库把下面整棵放到 `frontend/`。
 
 ```text
 src/
@@ -55,7 +55,7 @@ src/components/ui/button.tsx   里改 shadcn 源码
 - 测试与源文件同目录。
 - 不写 `index.ts` 桶文件（本栈已锁）。复杂 UI 可以建 `components/UserCard/UserCard.tsx`，导入仍写到文件。
 
-已有仓目录与上树不一致：新文件仍按上树放；不把邻居文件挪过来（R11）。
+已有仓库目录与上树不一致：新文件仍按上树放；不把邻居文件挪过来（R11）。
 
 ## 别名
 

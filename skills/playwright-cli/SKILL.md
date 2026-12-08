@@ -4,7 +4,7 @@ description: >-
   用 playwright-cli 自己启动 Chromium 做自动化测试：点击填表、页面快照、UI 走查、
   录屏/tracing、请求 mock、生成 Playwright 测试。只有这条 CLI 新开的浏览器里
   就能做完的任务才用。用户提到 Playwright CLI、npx playwright test --debug=cli、
-  对本仓走查、给测试录步骤时必须使用本 skill。需要接到已经在跑的浏览器、
+  对这个项目走查、给测试录步骤时必须使用本 skill。需要接到已经在跑的浏览器、
   或依赖用户日常登录态时不要用。
 allowed-tools: Bash(playwright-cli:*) Bash(npx:*) Bash(npm:*)
 ---
