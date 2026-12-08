@@ -1,7 +1,7 @@
 # 根目录 README.md 写法（给人读）
 
 写或改仓库根 `README.md`、或用户嫌 README 难读时读本文。  
-建/读/改时机见 [DOC-MAP.md](./DOC-MAP.md)「README.md」。  
+建/读/改时机见 [SKILL.md](./SKILL.md) 的「文档表」。  
 **人读 README 的结构与禁区以本文为准**；实现细节归 `docs/`。
 
 完成标准：读者只靠 README 能 clone、装依赖、跑通最小路径，并知道**项目能做什么、缺什么**；文中无 `docs/` 索引表、无端口/配置/路由这类实现细节。

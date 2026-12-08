@@ -7,6 +7,11 @@
 - **背景**：工作区怎么开短分支、直推、合进基准分支、删短分支、用中文写说明，曾单独一份 `git-change`；会话索引 harness 的 Git 节只管命令怎么跑。
 - **废弃原因**：这套约束只对生产 Web 项目成立，和 `web-production-pack` 是同一批仓。拆开会让人先找错入口。后继 ADR-0032。
 
+## 2026-11-04 · 结构说明曾经并入 project-docs
+
+- **背景**：ADR-0005 把「用最小视图讲清结构」从独立 `show-me` 收进 `project-docs`，现状图落 `docs/overview.md`。
+- **废弃原因**：`overview.md` 与 `architecture.md`、`archify` 产物三处都在讲结构。画图统一归 `archify`，结构说明成为它的一节。后继 ADR-0035。
+
 ## 2026-10-01 · 前端入口曾经是 self-frontend
 
 - **背景**：工作树顶层只留 `self-frontend`，下面收 `self-react` / `web-clone`；入口文件叫 `BODY.md`，避免 Cursor 递归扫描嵌套 `SKILL.md`。

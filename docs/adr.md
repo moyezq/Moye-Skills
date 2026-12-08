@@ -20,12 +20,6 @@
 
 其它 skill 可以指向这些独立 skill。不要反向依赖笔记路径，尤其不要写盘符。
 
-## ADR-0005 · 2026-11-04 · 最小视图并入 project-docs
-
-把「用最小视图讲清结构」收进 `project-docs`，不再作为独立 skill。`architecture.md` 只收清单和文字；现状图走 `docs/overview.md`（密 UI 用 `.html`）等最小视图文件。独立 `show-me` 从工作树删除。
-
-备选是保留独立 skill，或把图写进蓝图。否掉是为了单一入口，并分开现状可视化和目标态蓝图。
-
 ## ADR-0008 · 2026-11-04 · grilling 并入 grill-with-docs
 
 拷问访谈与按落点沉淀文档不再拆成两份 skill。工作树只留 `grill-with-docs`：访谈原语在正文里，结晶了再写项目文档或知识库文。独立 `grilling` 从工作树删除。
@@ -184,3 +178,18 @@ ADR-0025 之后 `project.md` 有十一条，其中六条各有更好的归属：
 本仓收编的 archify 按当前功能使用，不跟上游版本。`finalize` / `deliver` 不再请求 GitHub Pages 上的 manifest，Agent 入口不再读更新提示、不向用户提议升级。关掉的是这条外联和工作流，不是把检查器源码从目录里拆走。
 
 否掉继续默认检查、只靠环境变量关闭：漏设就会出网。否掉整包删掉 `check-update` 等文件：和 `finalize` 缠在一起，本轮不拆引擎。
+
+## ADR-0035 · 2026-12-08 · project-docs 收窄到九类文档；画图归 archify，交接与踩坑归 session-tools
+
+`project-docs` 原管 12 类文档，逐对检查后发现 5 处重复：`DOC-MAP.md` 与 `SKILL.md` 的文档地图表重复「建/读/改」；`history.md` 与 `adr.md` 都管「为什么」；`engineering.md` 是 `AGENTS.md` / `pipelines.md` 之外的第三份存档；项目交接文档 §5 复述 `architecture.md` 与 `adr.md`；`overview.md` 与 `architecture.md`、archify 产物都在讲「系统长什么样」。决定：
+
+- 画结构图、调用链、数据流、现状结构说明全部归 `archify`，删 `SHOW-FORMAT.md`，其落盘路径并入 archify 的「结构说明」一节。
+- 工程踩坑归 `session-tools`（与会话交接、面试题同属「从经历沉淀」），删 `ENGINEERING-FORMAT.md`。
+- 项目交接归 `session-tools`，与 `handoff.md` 并列；第 5 节只留技术栈表加一行指针，不复述架构与决策。
+- `history.md` 并进 `adr.md` 的「已废止」一节，文件数少一个。
+- 删 `DOC-MAP.md`，其内容改成 `SKILL.md` 的文档表五列（只回答哪个问题 / 何时建 / 何时改 / 不要）加逐份格式要点。
+- 新增 `docs/system-draft.md`（`SYSTEM-DRAFT-FORMAT.md`）：模块还没定时的认知框架，逐步增加，不写实现细节。
+
+`CONTEXT`、`pipelines`、`todo` 三份格式很短，折进 `SKILL.md`，不再单设文件。`project-docs` 由 12 类文档、11 个文件收成 9 类文档、5 个文件。
+
+否掉保留 `overview.md`：和 `architecture.md`、archify 产物三处都在讲结构，必然漂移。否掉把踩坑并进 `knowledge-base-design`：那边管 Markdown 笔记库书写，会把问答五节撑成第二套格式规范。否掉为踩坑单建 skill：一种文档开一个 skill，固定上下文开销比省下的麻烦大。
