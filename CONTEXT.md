@@ -77,7 +77,7 @@ _Avoid_: opt-in-web-production, 公司规范（当用来当 skill 名时）, git
 _Avoid_: self-notes-read（旧名）, 笔记库查阅
 
 **命令**：
-description 末尾的 `/名字`，人打它触发该 skill；开场清单从 `available_skills` 现抄，不另存一份。人不常手打的 skill 可以不挂这条尾巴。
+description 末尾的 `/名字`，人打它触发该 skill。需要展示命令清单时从技能工作树顶层各 `SKILL.md` 的 frontmatter 提取，包含 `disable-model-invocation` 的用户专用 skill；不另存手写清单。人不常手打的 skill 可以不挂这条尾巴。
 _Avoid_: 路由表, 触发条件表, 叠用关系
 
 **固定上下文开销**：

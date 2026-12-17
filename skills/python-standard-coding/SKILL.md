@@ -15,9 +15,9 @@ description: >-
 
 ## 何时用
 
-**用**：写或改 `.py`；第一次为任务跑 Python；新项目装依赖；写单文件脚本或入口文件头；改函数/类/FastAPI 路由或嫌拆太碎；补类型标注或改返回值形状；重构一段已有代码；新建/整理 Python 项目目录或写改根 README；测一条 API / URL、把 cURL 转成 requests、给某个服务写单接口探测；封装调第三方 HTTP 的模块、按真实返回写分支。
+**用**：写或改 `.py`；第一次为任务跑 Python；新项目装依赖；写单文件脚本或入口文件头；改函数/类/FastAPI 路由或嫌拆太碎；补类型标注或改返回值形状；重构一段已有代码；新建/整理 Python 项目目录；测一条 API / URL、把 cURL 转成 requests、给某个服务写单接口探测；封装调第三方 HTTP 的模块、按真实返回写分支。
 
-**不用**：探测脚本（`env_detect.py` / `conda_envs.py`）不算为任务跑 Python。pytest 测试边界与用例见 `python-testing`。只改 ADR / architecture / 术语表、不动代码与目录树。前端页面、桌面壳、知识库笔记。
+**不用**：探测脚本（`env_detect.py` / `conda_envs.py`）不算为任务跑 Python。pytest 测试边界与用例见 `python-testing`。只改 ADR / architecture / 术语表、不动代码与目录树。只写改 README 或其他项目文档，不涉及 Python 代码、环境和目录调整。前端页面、桌面壳、知识库笔记。
 
 ## 技能清单
 

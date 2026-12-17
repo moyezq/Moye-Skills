@@ -1,23 +1,20 @@
-# Python 测试模式 — 高级参考
+# Python 测试特殊场景与测试基础设施
 
-高级测试模式，包括异步代码、monkeypatching、临时文件、conftest 设置、基于性质的测试（property-based testing）、数据库测试、CI/CD 集成与配置。
+日常写法（测试结构与命名、断言与异常、参数化、fixture 与清理、基础 mock、测试标记）见 [pytest-patterns.md](./pytest-patterns.md)。
 
-## 模式 6：测试异步代码
+## 异步与并发
 
 ```python
-# test_async.py
-import pytest
 import asyncio
+import pytest
 
 async def fetch_data(url: str) -> dict:
-    """Fetch data asynchronously."""
     await asyncio.sleep(0.1)
     return {"url": url, "data": "result"}
 
 
 @pytest.mark.asyncio
 async def test_fetch_data():
-    """Test async function."""
     result = await fetch_data("https://api.example.com")
     assert result["url"] == "https://api.example.com"
     assert "data" in result
@@ -25,270 +22,136 @@ async def test_fetch_data():
 
 @pytest.mark.asyncio
 async def test_concurrent_fetches():
-    """Test concurrent async operations."""
     urls = ["url1", "url2", "url3"]
-    tasks = [fetch_data(url) for url in urls]
-    results = await asyncio.gather(*tasks)
-
+    results = await asyncio.gather(*(fetch_data(url) for url in urls))
     assert len(results) == 3
-    assert all("data" in r for r in results)
-
-
-@pytest.fixture
-async def async_client():
-    """Async fixture."""
-    client = {"connected": True}
-    yield client
-    client["connected"] = False
-
-
-@pytest.mark.asyncio
-async def test_with_async_fixture(async_client):
-    """Test using async fixture."""
-    assert async_client["connected"] is True
+    assert all("data" in result for result in results)
 ```
 
-## 模式 7：用 monkeypatch 做测试
+## monkeypatch
+
+用 `monkeypatch` 改环境变量、对象属性或函数；它会在测试结束后自动还原。
 
 ```python
-# test_environment.py
-import os
-import pytest
-
-def get_database_url() -> str:
-    """Get database URL from environment."""
-    return os.environ.get("DATABASE_URL", "sqlite:///:memory:")
-
-
-def test_database_url_default():
-    """Test default database URL."""
-    # Will use actual environment variable if set
-    url = get_database_url()
-    assert url
-
-
 def test_database_url_custom(monkeypatch):
-    """Test custom database URL with monkeypatch."""
     monkeypatch.setenv("DATABASE_URL", "postgresql://localhost/test")
     assert get_database_url() == "postgresql://localhost/test"
 
 
 def test_database_url_not_set(monkeypatch):
-    """Test when env var is not set."""
     monkeypatch.delenv("DATABASE_URL", raising=False)
     assert get_database_url() == "sqlite:///:memory:"
 
 
-class Config:
-    """Configuration class."""
-
-    def __init__(self):
-        self.api_key = "production-key"
-
-    def get_api_key(self):
-        return self.api_key
-
-
 def test_monkeypatch_attribute(monkeypatch):
-    """Test monkeypatching object attributes."""
     config = Config()
     monkeypatch.setattr(config, "api_key", "test-key")
     assert config.get_api_key() == "test-key"
 ```
 
-## 模式 8：临时文件与目录
+## 时间控制与重试
+
+测试重试逻辑时用 mock 的 `side_effect` 控制前几次失败、最后一次成功。
 
 ```python
-# test_file_operations.py
-import pytest
-from pathlib import Path
+from unittest.mock import Mock
 
-def save_data(filepath: Path, data: str):
-    """Save data to file."""
-    filepath.write_text(data)
-
-
-def load_data(filepath: Path) -> str:
-    """Load data from file."""
-    return filepath.read_text()
-
-
-def test_file_operations(tmp_path):
-    """Test file operations with temporary directory."""
-    # tmp_path is a pathlib.Path object
-    test_file = tmp_path / "test_data.txt"
-
-    # Save data
-    save_data(test_file, "Hello, World!")
-
-    # Verify file exists
-    assert test_file.exists()
-
-    # Load and verify data
-    data = load_data(test_file)
-    assert data == "Hello, World!"
-
-
-def test_multiple_files(tmp_path):
-    """Test with multiple temporary files."""
-    files = {
-        "file1.txt": "Content 1",
-        "file2.txt": "Content 2",
-        "file3.txt": "Content 3"
-    }
-
-    for filename, content in files.items():
-        filepath = tmp_path / filename
-        save_data(filepath, content)
-
-    # Verify all files created
-    assert len(list(tmp_path.iterdir())) == 3
-
-    # Verify contents
-    for filename, expected_content in files.items():
-        filepath = tmp_path / filename
-        assert load_data(filepath) == expected_content
-```
-
-## 模式 9：自定义 fixture 与 conftest
-
-```python
-# conftest.py
-"""Shared fixtures for all tests."""
-import pytest
-
-@pytest.fixture(scope="session")
-def database_url():
-    """Provide database URL for all tests."""
-    return "postgresql://localhost/test_db"
-
-
-@pytest.fixture(autouse=True)
-def reset_database(database_url):
-    """Auto-use fixture that runs before each test."""
-    # Setup: Clear database
-    print(f"Clearing database: {database_url}")
-    yield
-    # Teardown: Clean up
-    print("Test completed")
-
-
-@pytest.fixture
-def sample_user():
-    """Provide sample user data."""
-    return {
-        "id": 1,
-        "name": "Test User",
-        "email": "test@example.com"
-    }
-
-
-@pytest.fixture
-def sample_users():
-    """Provide list of sample users."""
-    return [
-        {"id": 1, "name": "User 1"},
-        {"id": 2, "name": "User 2"},
-        {"id": 3, "name": "User 3"},
+def test_retries_on_transient_error():
+    client = Mock()
+    client.request.side_effect = [
+        ConnectionError("Failed"),
+        ConnectionError("Failed"),
+        {"status": "ok"},
     ]
 
+    service = ServiceWithRetry(client, max_retries=3)
+    result = service.fetch()
 
-# Parametrized fixture
-@pytest.fixture(params=["sqlite", "postgresql", "mysql"])
-def db_backend(request):
-    """Fixture that runs tests with different database backends."""
-    return request.param
+    assert result == {"status": "ok"}
+    assert client.request.call_count == 3
 
 
-def test_with_db_backend(db_backend):
-    """This test will run 3 times with different backends."""
-    print(f"Testing with {db_backend}")
-    assert db_backend in ["sqlite", "postgresql", "mysql"]
+def test_gives_up_after_max_retries():
+    client = Mock()
+    client.request.side_effect = ConnectionError("Failed")
+
+    service = ServiceWithRetry(client, max_retries=3)
+
+    with pytest.raises(ConnectionError):
+        service.fetch()
+
+    assert client.request.call_count == 3
 ```
 
-## 模式 10：基于性质的测试
+时间相关逻辑用 freezegun 冻结时钟。
 
 ```python
-# test_properties.py
-from hypothesis import given, strategies as st
-import pytest
+from datetime import datetime
+from freezegun import freeze_time
 
-def reverse_string(s: str) -> str:
-    """Reverse a string."""
-    return s[::-1]
-
-
-@given(st.text())
-def test_reverse_twice_is_original(s):
-    """Property: reversing twice returns original."""
-    assert reverse_string(reverse_string(s)) == s
+@freeze_time("2026-01-15 10:00:00")
+def test_token_expiry():
+    token = create_token(expires_in_seconds=3600)
+    assert token.expires_at == datetime(2026, 1, 15, 11, 0, 0)
 
 
-@given(st.text())
-def test_reverse_length(s):
-    """Property: reversed string has same length."""
-    assert len(reverse_string(s)) == len(s)
+def test_with_time_travel():
+    with freeze_time("2026-01-01") as frozen_time:
+        item = create_item()
+        assert item.created_at == datetime(2026, 1, 1)
 
-
-@given(st.integers(), st.integers())
-def test_addition_commutative(a, b):
-    """Property: addition is commutative."""
-    assert a + b == b + a
-
-
-@given(st.lists(st.integers()))
-def test_sorted_list_properties(lst):
-    """Property: sorted list is ordered."""
-    sorted_lst = sorted(lst)
-
-    # Same length
-    assert len(sorted_lst) == len(lst)
-
-    # All elements present
-    assert set(sorted_lst) == set(lst)
-
-    # Is ordered
-    for i in range(len(sorted_lst) - 1):
-        assert sorted_lst[i] <= sorted_lst[i + 1]
+        frozen_time.move_to("2026-01-15")
+        assert item.age_days == 14
 ```
 
-## 测试数据库代码
+## 临时文件与目录
+
+落盘测试优先用项目已有的目录夹具；没有时自己补一个不带 `mode` 的建法。不要用 `tmp_path`、`tempfile.mkdtemp()` 或 `TemporaryDirectory()`：它们建的目录带 `0o700`，受限权限下会 `PermissionError`。
 
 ```python
-# test_database_models.py
+import tempfile
+from pathlib import Path
 import pytest
-from sqlalchemy import create_engine, Column, Integer, String
-from sqlalchemy.ext.declarative import declarative_base
-from sqlalchemy.orm import sessionmaker, Session
 
-Base = declarative_base()
+@pytest.fixture
+def work_dir(request):
+    root = Path(tempfile.gettempdir()) / "myproject-tests" / request.node.name
+    root.mkdir(parents=True, exist_ok=True)
+    yield root
+    for path in root.iterdir():
+        path.unlink()
+    root.rmdir()
 
 
-class User(Base):
-    """User model."""
-    __tablename__ = "users"
+def test_file_operations(work_dir):
+    test_file = work_dir / "test_data.txt"
+    save_data(test_file, "Hello, World!")
 
-    id = Column(Integer, primary_key=True)
-    name = Column(String(50))
-    email = Column(String(100), unique=True)
+    assert test_file.exists()
+    assert load_data(test_file) == "Hello, World!"
+```
 
+## 数据库与共享夹具
+
+多个测试文件共用的夹具放到 `conftest.py`；数据库用内存引擎，测试结束关闭 session。
+
+```python
+# tests/conftest.py
+import pytest
+from sqlalchemy import create_engine
+from sqlalchemy.orm import sessionmaker
 
 @pytest.fixture(scope="function")
-def db_session() -> Session:
-    """Create in-memory database for testing."""
+def db_session():
     engine = create_engine("sqlite:///:memory:")
     Base.metadata.create_all(engine)
-
     SessionLocal = sessionmaker(bind=engine)
     session = SessionLocal()
-
     yield session
-
     session.close()
 
 
 def test_create_user(db_session):
-    """Test creating a user."""
     user = User(name="Test User", email="test@example.com")
     db_session.add(user)
     db_session.commit()
@@ -297,35 +160,58 @@ def test_create_user(db_session):
     assert user.name == "Test User"
 
 
-def test_query_user(db_session):
-    """Test querying users."""
-    user1 = User(name="User 1", email="user1@example.com")
-    user2 = User(name="User 2", email="user2@example.com")
-
-    db_session.add_all([user1, user2])
-    db_session.commit()
-
-    users = db_session.query(User).all()
-    assert len(users) == 2
-
-
 def test_unique_email_constraint(db_session):
-    """Test unique email constraint."""
     from sqlalchemy.exc import IntegrityError
 
-    user1 = User(name="User 1", email="same@example.com")
-    user2 = User(name="User 2", email="same@example.com")
-
-    db_session.add(user1)
+    db_session.add(User(name="User 1", email="same@example.com"))
     db_session.commit()
-
-    db_session.add(user2)
+    db_session.add(User(name="User 2", email="same@example.com"))
 
     with pytest.raises(IntegrityError):
         db_session.commit()
 ```
 
-## CI/CD 集成
+参数化夹具让同一个测试跑多套后端：
+
+```python
+@pytest.fixture(params=["sqlite", "postgresql", "mysql"])
+def db_backend(request):
+    return request.param
+
+def test_with_db_backend(db_backend):
+    assert db_backend in ["sqlite", "postgresql", "mysql"]
+```
+
+## 基于性质的测试
+
+用 hypothesis 生成输入，验证对任意输入都成立的性质。
+
+```python
+from hypothesis import given, strategies as st
+
+def reverse_string(s: str) -> str:
+    return s[::-1]
+
+@given(st.text())
+def test_reverse_twice_is_original(s):
+    assert reverse_string(reverse_string(s)) == s
+
+@given(st.lists(st.integers()))
+def test_sorted_list_properties(items):
+    sorted_items = sorted(items)
+    assert len(sorted_items) == len(items)
+    assert set(sorted_items) == set(items)
+    assert all(sorted_items[i] <= sorted_items[i + 1] for i in range(len(sorted_items) - 1))
+```
+
+## 覆盖率、CI 与 pytest 配置
+
+```bash
+pytest --cov=myapp tests/
+pytest --cov=myapp --cov-report=html tests/
+pytest --cov=myapp --cov-fail-under=80 tests/
+pytest --cov=myapp --cov-report=term-missing tests/
+```
 
 ```yaml
 # .github/workflows/test.yml
@@ -336,35 +222,21 @@ on: [push, pull_request]
 jobs:
   test:
     runs-on: ubuntu-latest
-
     strategy:
       matrix:
-        python-version: ["3.9", "3.10", "3.11", "3.12"]
-
+        python-version: ["3.11", "3.12"]
     steps:
-      - uses: actions/checkout@v3
-
-      - name: Set up Python
-        uses: actions/setup-python@v4
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python-version }}
-
       - name: Install dependencies
         run: |
           pip install -e ".[dev]"
           pip install pytest pytest-cov
-
       - name: Run tests
-        run: |
-          pytest --cov=myapp --cov-report=xml
-
-      - name: Upload coverage
-        uses: codecov/codecov-action@v3
-        with:
-          file: ./coverage.xml
+        run: pytest --cov=myapp --cov-report=xml
 ```
-
-## 配置文件
 
 ```ini
 # pytest.ini
@@ -373,6 +245,8 @@ testpaths = tests
 python_files = test_*.py
 python_classes = Test*
 python_functions = test_*
+faulthandler_timeout = 300
+faulthandler_exit_on_timeout = true
 addopts =
     -v
     --strict-markers
@@ -386,26 +260,16 @@ markers =
     e2e: marks end-to-end tests
 ```
 
+使用 `pyproject.toml` 时放在 `[tool.pytest.ini_options]`，标记与配置项保持同一份：
+
 ```toml
 # pyproject.toml
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 python_files = ["test_*.py"]
-addopts = [
-    "-v",
-    "--cov=myapp",
-    "--cov-report=term-missing",
-]
+addopts = ["-v", "--strict-markers", "--tb=short"]
 
 [tool.coverage.run]
 source = ["myapp"]
 omit = ["*/tests/*", "*/migrations/*"]
-
-[tool.coverage.report]
-exclude_lines = [
-    "pragma: no cover",
-    "def __repr__",
-    "raise AssertionError",
-    "raise NotImplementedError",
-]
 ```

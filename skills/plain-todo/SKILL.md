@@ -1,10 +1,7 @@
 ---
 name: plain-todo
 description: >-
-  按项推进待办清单：先用大白话讲清「原来什么样 / 想改哪 / 改完解决什么」，
-  用户点头后再只做这一项；做完更新清单与进展。用户打 /plain-todo，或说
-  「白话待办 / 一项一项做 / 按 plain-todo 模式」时用。
-  命令：/plain-todo —— 白话对齐一项待办并执行
+  命令：/plain-todo —— 用白话讲清一项待办，确认后执行并更新进度。
 disable-model-invocation: true
 ---
 

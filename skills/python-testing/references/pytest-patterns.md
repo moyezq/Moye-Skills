@@ -1,273 +1,169 @@
-# Python 测试模式
+# Python 测试日常写法
 
-使用 pytest、fixture、mock、参数化（parameterization）以及测试驱动开发实践，在 Python 中实施稳健测试策略的全面指南。
+写 pytest 用例时的常用模式。异步与并发、monkeypatch、时间控制与重试、临时目录、数据库与共享夹具、覆盖率、CI 与 pytest 配置见 [pytest-advanced.md](./pytest-advanced.md)；什么时候该 mock 见 [mocking.md](./mocking.md)。
 
-## 何时使用本 Skill
+## 测试结构与命名
 
-- 为 Python 代码编写单元测试
-- 搭建测试套件与测试基础设施
-- 实施测试驱动开发（TDD）
-- 为 API 与服务编写集成测试
-- mock 外部依赖与服务
-- 测试异步代码与并发操作
-- 在 CI/CD 中设置持续测试
-- 实施基于属性的测试（property-based testing）
-- 测试数据库操作
-- 调试失败的测试
-
-## 核心概念
-
-### 1. 测试类型
-
-- **单元测试（Unit Tests）**：在隔离状态下测试单个函数/类
-- **集成测试（Integration Tests）**：测试组件之间的交互
-- **功能测试（Functional Tests）**：端到端测试完整功能
-- **性能测试（Performance Tests）**：测量速度与资源占用
-
-### 2. 测试结构（AAA 模式）
-
-- **Arrange（准备）**：准备测试数据与前置条件
-- **Act（执行）**：执行被测代码
-- **Assert（断言）**：验证结果
-
-### 3. 测试覆盖率
-
-- 测量测试覆盖了哪些代码
-- 识别未被测试的代码路径
-- 追求有意义的覆盖率，而不只是高百分比
-
-### 4. 测试隔离
-
-- 测试之间应当相互独立
-- 测试之间不共享状态
-- 每个测试都应自行清理
-
-## 快速开始
+- 一条用例只验一个用户可见事实；按 Arrange（准备）→ Act（执行）→ Assert（断言）组织。
+- 命名 `test_<unit>_<scenario>_<expected>`，把输入和预期写进名字。
+- 不让测试之间共享状态；每个测试自己准备、自己清理。
 
 ```python
-# test_example.py
-def add(a, b):
-    return a + b
-
-def test_add():
-    """Basic test example."""
+def test_add_two_numbers_returns_sum():
     result = add(2, 3)
     assert result == 5
 
-def test_add_negative():
-    """Test with negative numbers."""
+def test_add_negative_numbers_returns_sum():
     assert add(-1, 1) == 0
-
-# Run with: pytest test_example.py
 ```
 
-## 详细模式与完整示例
+## 测试组织
 
-详细的模式文档位于 `references/details.md`。当上方的导航层级不够用时，请阅读该文件。
+项目已有测试目录就跟它；没有时用 pytest 约定的 `tests/`。
 
-## 测试最佳实践
-
-### 测试组织
-
-```python
-# tests/
-#   __init__.py
-#   conftest.py           # Shared fixtures
-#   test_unit/            # Unit tests
-#     test_models.py
-#     test_utils.py
-#   test_integration/     # Integration tests
-#     test_api.py
-#     test_database.py
-#   test_e2e/            # End-to-end tests
-#     test_workflows.py
+```text
+tests/
+├── conftest.py           # 共享夹具
+├── test_unit/
+│   ├── test_models.py
+│   └── test_utils.py
+├── test_integration/
+│   └── test_api.py
+└── test_e2e/
+    └── test_workflows.py
 ```
 
-### 测试命名约定
+按测试类型分目录：单元测试放 `test_unit/`，组件交互放 `test_integration/`，端到端流程放 `test_e2e/`。
 
-一种常见模式：`test_<unit>_<scenario>_<expected_outcome>`。可按你团队的偏好调整。
+## 断言与异常
+
+主断言写业务事实。状态码、`error is None`、`content` 非空这类只作附加断言。
 
 ```python
-# Pattern: test_<unit>_<scenario>_<expected>
-def test_create_user_with_valid_data_returns_user():
-    ...
+def test_divide_by_zero_raises():
+    with pytest.raises(ZeroDivisionError, match="division by zero"):
+        divide(10, 0)
 
-def test_create_user_with_duplicate_email_raises_conflict():
-    ...
-
-def test_get_user_with_unknown_id_returns_none():
-    ...
-
-# Good test names - clear and descriptive
-def test_user_creation_with_valid_data():
-    """Clear name describes what is being tested."""
-    pass
-
-def test_login_fails_with_invalid_password():
-    """Name describes expected behavior."""
-    pass
-
-def test_api_returns_404_for_missing_resource():
-    """Specific about inputs and expected outcomes."""
-    pass
-
-# Bad test names - avoid these
-def test_1():  # Not descriptive
-    pass
-
-def test_user():  # Too vague
-    pass
-
-def test_function():  # Doesn't explain what's tested
-    pass
+def test_invalid_int_message():
+    with pytest.raises(ValueError) as exc_info:
+        int("not a number")
+    assert "invalid literal" in str(exc_info.value)
 ```
 
-### 测试重试行为
+断言异常类型时同时断言可观察的行为或消息；不要只断言「抛了异常」。
 
-使用 mock 副作用（side effect）验证重试逻辑是否正确工作。
+## 参数化
+
+同一逻辑多组输入用参数化，必要时用 `pytest.param(..., id=...)` 给用例起名。
 
 ```python
-from unittest.mock import Mock
-
-def test_retries_on_transient_error():
-    """Test that service retries on transient failures."""
-    client = Mock()
-    # Fail twice, then succeed
-    client.request.side_effect = [
-        ConnectionError("Failed"),
-        ConnectionError("Failed"),
-        {"status": "ok"},
-    ]
-
-    service = ServiceWithRetry(client, max_retries=3)
-    result = service.fetch()
-
-    assert result == {"status": "ok"}
-    assert client.request.call_count == 3
-
-def test_gives_up_after_max_retries():
-    """Test that service stops retrying after max attempts."""
-    client = Mock()
-    client.request.side_effect = ConnectionError("Failed")
-
-    service = ServiceWithRetry(client, max_retries=3)
-
-    with pytest.raises(ConnectionError):
-        service.fetch()
-
-    assert client.request.call_count == 3
-
-def test_does_not_retry_on_permanent_error():
-    """Test that permanent errors are not retried."""
-    client = Mock()
-    client.request.side_effect = ValueError("Invalid input")
-
-    service = ServiceWithRetry(client, max_retries=3)
-
-    with pytest.raises(ValueError):
-        service.fetch()
-
-    # Only called once - no retry for ValueError
-    assert client.request.call_count == 1
+@pytest.mark.parametrize("value,expected", [
+    pytest.param(1, True, id="positive"),
+    pytest.param(0, False, id="zero"),
+    pytest.param(-1, False, id="negative"),
+])
+def test_is_positive(value, expected):
+    assert (value > 0) == expected
 ```
 
-### 使用 Freezegun 对时间做 mock
+清单驱动的参数化允许，但 docstring 要写明它覆盖的是「清单里的每一项」。
 
-使用 freezegun 在测试中控制时间，以获得可预测的依赖时间的行为。
+## fixture 与清理
+
+用 `yield` 夹具提供资源并在测试后清理；scope 按资源成本选，默认函数级。
 
 ```python
-from freezegun import freeze_time
-from datetime import datetime, timedelta
+@pytest.fixture
+def db():
+    database = Database("sqlite:///:memory:")
+    database.connect()
+    yield database
+    database.disconnect()
 
-@freeze_time("2026-01-15 10:00:00")
-def test_token_expiry():
-    """Test token expires at correct time."""
-    token = create_token(expires_in_seconds=3600)
-    assert token.expires_at == datetime(2026, 1, 15, 11, 0, 0)
 
-@freeze_time("2026-01-15 10:00:00")
-def test_is_expired_returns_false_before_expiry():
-    """Test token is not expired when within validity period."""
-    token = create_token(expires_in_seconds=3600)
-    assert not token.is_expired()
+@pytest.fixture(scope="session")
+def app_config():
+    return {
+        "database_url": "postgresql://localhost/test",
+        "api_key": "test-key",
+        "debug": True,
+    }
 
-@freeze_time("2026-01-15 12:00:00")
-def test_is_expired_returns_true_after_expiry():
-    """Test token is expired after validity period."""
-    token = Token(expires_at=datetime(2026, 1, 15, 11, 30, 0))
-    assert token.is_expired()
 
-def test_with_time_travel():
-    """Test behavior across time using freeze_time context."""
-    with freeze_time("2026-01-01") as frozen_time:
-        item = create_item()
-        assert item.created_at == datetime(2026, 1, 1)
-
-        # Move forward in time
-        frozen_time.move_to("2026-01-15")
-        assert item.age_days == 14
+def test_database_query(db):
+    results = db.query("SELECT * FROM users")
+    assert len(results) == 1
 ```
 
-### 测试标记
+共享夹具放到 `tests/conftest.py`，不要在每个测试文件里复制定义；`conftest` 与数据库夹具见 [pytest-advanced.md](./pytest-advanced.md)。
+
+## 基础 mock
+
+mock 外部依赖，不 mock 被测对象自己。具体该 mock 什么见 [mocking.md](./mocking.md)。
 
 ```python
-# test_markers.py
-import pytest
+from unittest.mock import Mock, patch
 
+class APIClient:
+    def __init__(self, base_url: str):
+        self.base_url = base_url
+
+    def get_user(self, user_id: int) -> dict:
+        response = requests.get(f"{self.base_url}/users/{user_id}")
+        response.raise_for_status()
+        return response.json()
+
+
+def test_get_user_success():
+    client = APIClient("https://api.example.com")
+    mock_response = Mock()
+    mock_response.json.return_value = {"id": 1, "name": "John Doe"}
+    mock_response.raise_for_status.return_value = None
+
+    with patch("requests.get", return_value=mock_response) as mock_get:
+        user = client.get_user(1)
+
+    assert user["id"] == 1
+    mock_get.assert_called_once_with("https://api.example.com/users/1")
+```
+
+## 测试标记
+
+用标记区分慢测试、集成测试和预期失败；标记要登记进 `pytest.ini` 的 `markers` 并开 `--strict-markers`。
+
+```python
 @pytest.mark.slow
 def test_slow_operation():
-    """Mark slow tests."""
-    import time
-    time.sleep(2)
-
+    ...
 
 @pytest.mark.integration
 def test_database_integration():
-    """Mark integration tests."""
-    pass
-
-
-@pytest.mark.skip(reason="Feature not implemented yet")
-def test_future_feature():
-    """Skip tests temporarily."""
-    pass
-
+    ...
 
 @pytest.mark.skipif(os.name == "nt", reason="Unix only test")
 def test_unix_specific():
-    """Conditional skip."""
-    pass
-
+    ...
 
 @pytest.mark.xfail(reason="Known bug #123")
 def test_known_bug():
-    """Mark expected failures."""
-    assert False
-
-
-# Run with:
-# pytest -m slow          # Run only slow tests
-# pytest -m "not slow"    # Skip slow tests
-# pytest -m integration   # Run integration tests
+    ...
 ```
-
-### 覆盖率报告
 
 ```bash
-# Install coverage
-pip install pytest-cov
-
-# Run tests with coverage
-pytest --cov=myapp tests/
-
-# Generate HTML report
-pytest --cov=myapp --cov-report=html tests/
-
-# Fail if coverage below threshold
-pytest --cov=myapp --cov-fail-under=80 tests/
-
-# Show missing lines
-pytest --cov=myapp --cov-report=term-missing tests/
+pytest -m slow          # 只跑慢测试
+pytest -m integration   # 只跑集成测试
+pytest -m "not slow"    # 跳过慢测试
 ```
 
-关于进阶模式（异步测试、monkeypatching、基于属性的测试、数据库测试、CI/CD 集成以及配置），参见 [references/advanced-patterns.md](references/advanced-patterns.md)
+## 测试设计原则
+
+- 每个测试只验证一个行为；失败时能一眼定位是哪条行为坏了。
+- 始终测试错误路径，不只测正常路径。
+- 断言行为，不抄实现或文档的措辞；预期值要有独立基准。
+
+```python
+def test_get_user_raises_not_found():
+    with pytest.raises(UserNotFoundError) as exc_info:
+        service.get_user("nonexistent-id")
+    assert "nonexistent-id" in str(exc_info.value)
+```

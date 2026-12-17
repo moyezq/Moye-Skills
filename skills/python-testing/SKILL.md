@@ -97,14 +97,13 @@ description: 给 Python 项目选定测试边界并用 pytest 写出值得留的
 
 写法按需查：
 
-- [references/pytest-patterns.md](references/pytest-patterns.md) —— fixtures、参数化、异常、异步、标记、覆盖率、目录组织
-- [references/pytest-details.md](references/pytest-details.md) —— 更细的模式与配置
-- [references/pytest-advanced.md](references/pytest-advanced.md) —— monkeypatch、临时文件、数据库、freezegun、并发、基于性质的测试
+- [references/pytest-patterns.md](references/pytest-patterns.md) —— 测试结构与命名、断言与异常、参数化、fixture 与清理、基础 mock、测试标记
+- [references/pytest-advanced.md](references/pytest-advanced.md) —— 异步与并发、monkeypatch、时间控制与重试、临时目录、数据库与共享夹具、基于性质的测试、覆盖率与 CI 配置
 - [references/mocking.md](references/mocking.md) —— 该 mock 什么、不该 mock 什么、mock 放在哪一层
 - [references/test-boundaries.md](references/test-boundaries.md) —— 测试边界的定义、什么算好测试、反模式、循环规则
 - [references/good-tests.md](references/good-tests.md) —— 好测试与坏测试的对比例子
 
-完成标准：新测试跑绿；并且**把实现整体重写一遍（行为不变）测试仍然绿**——这是「测试没与实现耦合」的唯一硬证据。
+完成标准：自动运行范围内的新增测试已跑绿；人工执行的测试已明确前置条件、执行方法和通过判据，未取得结果的不计为通过。
 
 ## 第 4 步：交之前过一遍反模式
 
@@ -121,9 +120,9 @@ description: 给 Python 项目选定测试边界并用 pytest 写出值得留的
 
 ## 边界
 
-- 不宣布「测试写完了」：先跑一次。没跑过的测试不算验证。
+- 新增或修改测试后，先执行属于自动运行范围的用例。由人执行的用例列明验收方法，未取得结果前标记为待验证。
 - 不为了迁就测试去改行为。测试红了先判是实现错还是测试错。
 - 不把高成本边界塞进自动跑：会联网、起服务、调模型、花钱的验证，写明由人跑。
-- 动了测试基础设施（`conftest`、`pytest.ini`、共享夹具）之后，**先全量跑一次再交付**：夹具被改坏时只有全量跑会以「一片 ERROR」的形式暴露，静态审查看不出来。
+- 动了测试基础设施（`conftest`、`pytest.ini`、共享夹具）之后，执行自动运行范围内的全量测试；受影响的人工测试单列，不混入自动运行。
 - 不为让门禁数字好看而删用例：覆盖率掉了先查原因，不许删断言、改预期值、把不通过的 `skip` 掉。
 - 本 skill 只管 Python / pytest。前端测试另说。

@@ -69,7 +69,7 @@ description: >-
 
 ### 6. 落盘后必须查
 
-脚本层必跑：路径、frontmatter、命令尾巴（`references/verify.md`）。有没有用不靠离线案例判——简单案例测不出真实价值，看实际使用，发现某条没被照做或拖慢读的人再回来改。
+脚本层必跑：路径、frontmatter、命令尾巴（`references/verify.md`）；改到 skill 清单、description、references 链接或命令时，再跑 `scripts/validate_repository.py`。有没有用不靠离线案例判——简单案例测不出真实价值，看实际使用，发现某条没被照做或拖慢读的人再回来改。
 
 ## 收编与边界
 

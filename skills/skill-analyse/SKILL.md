@@ -1,20 +1,23 @@
 ---
 name: skill-analyse
 description: >-
-  把上游或本地的 Agent Skill 项目写成 analyse 分析报告（简介、安装与命令、源码结构、核心原理、分步举例）。
+  用户明确要求分析某个上游或本地 Skill 项目，并形成给人读的源码分析报告
+  （简介、安装与命令、源码结构、核心原理、分步举例）时用。
+  普通规范审查、问题诊断和修改建议不触发。
   命令：/skill-analyse —— 把 skill 项目写成 analyse 分析报告
 ---
 
 # 分析 Skill 项目
 
-读一个 skill 仓库（或含 `SKILL.md` 的目录），写出给人看的分析报告。范本：仓库根 `analyse/skill-context-doctor.md`。
+读一个 skill 仓库（或含 `SKILL.md` 的目录），写出给人看的分析报告。
 
 ## 何时用 / 何时不用
 
-**用**：用户说 `/skill-analyse`，或要分析某个 skill 项目、写 analyse 报告。
+**用**：用户明确要求分析某个上游或本地 Skill 项目并形成源码分析报告，或用户说 `/skill-analyse`。
 
 **不用**：
 
+- 普通规范审查、问题诊断和修改建议
 - 新建或改技能仓库个人 skill、删 skill、找上游 skill → `skill-crud`
 - 写 agent 会读的规范 / description → `skill-crud/references/style.md`
 - 写笔记库主题文 → `knowledge-base-design`
@@ -91,7 +94,7 @@ analyse/<skill名>.md
 
 1. 定位目标：用户点名的仓库路径、GitHub URL，或当前打开的 skill 目录。
 2. 读 README / `SKILL.md` / 入口与设计文档；需要时再读核心模块源码。事实以源码为准，README 只作线索。
-3. 按「报告骨架」起草；对照范本 `analyse/skill-context-doctor.md` 查缺漏（尤其举例是否分步、简介是否掺了本机信息）。
+3. 按「报告骨架」起草，自查举例是否分步、简介是否掺了本机信息。
 4. 写入 `analyse/<skill名>.md`。聊天里只报：分析了谁、落在哪；不要把全文再贴一遍。
 
 ---

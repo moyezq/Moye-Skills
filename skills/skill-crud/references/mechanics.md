@@ -13,7 +13,7 @@
 
 ## 命令从哪来
 
-给人打命令触发的 skill，在 description 末尾带 `命令：/<名字> —— 一句话作用`；开场清单从 `available_skills` 现抄，不另存一份（另存的那份会漂移）。
+给人打命令触发的 skill，在 description 末尾带 `命令：/<名字> —— 一句话作用`。需要展示命令清单时，从技能工作树顶层各 `SKILL.md` 的 frontmatter 提取命令尾巴，包含 `disable-model-invocation: true` 的用户专用 skill；不读模型目录，也不另存一份手写清单。当前端未注册的命令与仓库声明的命令分开标注。
 
 **一条命令 = 一个 skill 条目**：`/名字` 手势只认目录里某个用户可调用的 skill 名，一个 skill 只有一个名字。反过来也成立——一个 skill 只有一条命令。所以别为了多给几条命令就拆出几个只为挂命令的壳 skill。
 
@@ -22,8 +22,6 @@
 ## 细则收到哪去
 
 分类入口把细则收进自己目录时，被收的入口文件必须叫 `BODY.md`，**不能**叫 `SKILL.md`：DSH 只认扫描根顶层的 `<名>/SKILL.md`，嵌套的 `SKILL.md` 刻意不发现；Cursor 却会递归扫所有 `SKILL.md`，分类目录挡不住。
-
-先例：`backup/self-frontend/self-react/BODY.md`、`backup/self-frontend/web-clone/BODY.md`。
 
 ## 共享参考放哪
 

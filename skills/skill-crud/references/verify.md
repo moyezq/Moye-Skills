@@ -24,3 +24,19 @@ python skills/skill-crud/scripts/validate_skill.py <skill 目录>
 路径检查的常见触发场景：刚把一份参考文件搬走或改名（`references/` 与 `agents/` 都要跟着改），或正文里提过一份还没建的参考。
 
 分批判落盘（skill 还没建全）时，指针表随文件落地逐行加：文件还不存在就先别写指针，否则每次查都多几项假红，真问题被淹在里面。
+
+## 仓库级
+
+改到 skill 清单、`description`、`references/` 链接或命令时，再跑：
+
+```
+python skills/skill-crud/scripts/validate_repository.py
+```
+
+它查五样：
+
+- `skills/` 工作树与 `skills-list.md` 的 skill 集合是否一致
+- 每个 `description` 的长度（超过 400 提醒，超过 500 报 DSH 截断风险）
+- `SKILL.md` 与 `references/` 下所有 Markdown 的链接和反引号指针是否可达
+- 用户专用 skill 与命令声明是否一致（禁用模型调用要有命令，声明命令要对用户可调用）
+- Git 未跟踪的新增 skill 只**提醒**，不自动入库

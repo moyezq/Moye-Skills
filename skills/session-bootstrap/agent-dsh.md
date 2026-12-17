@@ -106,6 +106,7 @@ git -C "<仓库根目录>" -c credential.helper= -c $instead <fetch|pull --ff-on
 
 - ✅ 读用户已登录的页面、在真实站点上点一遍、看某次点击发了什么请求 → 加载 `browser-skill` 后走上面两步。
 - ❌ 起 `playwright-cli` 自己开一个 Chromium 去撞登录墙；❌ 用空白配置反复打开同一个站点。
+- 独立环境能完成的团队自动化视觉验收（`playwright-cli` 无头截图）不在本节范围，按 `harness-team` 的规则走。
 - 用法细则（会话与标签页、ref 失效后重观察、观察/快照/截图/调试的取舍、借用用户标签页、人工接管）以 `browser-skill` 正文与它按需加载的 `references/` 为准，本文件不复述。
 - 连不上时跑 `bsk doctor`：`extension connected` 一行就是浏览器连接状态。
 

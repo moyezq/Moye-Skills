@@ -1,6 +1,6 @@
 # 架构决策（现行）
 
-仍有效的为什么。废决策见 [`HISTORY.md`](HISTORY.md)。
+仍有效的为什么；已废止的为什么见文末「已废止」节。
 
 ## ADR-0001 · 2026-09-20 · 一份工作树，多端目录联接
 
@@ -193,3 +193,66 @@ ADR-0025 之后 `project.md` 有十一条，其中六条各有更好的归属：
 `CONTEXT`、`pipelines`、`todo` 三份格式很短，折进 `SKILL.md`，不再单设文件。`project-docs` 由 12 类文档、11 个文件收成 9 类文档、5 个文件。
 
 否掉保留 `overview.md`：和 `architecture.md`、archify 产物三处都在讲结构，必然漂移。否掉把踩坑并进 `knowledge-base-design`：那边管 Markdown 笔记库书写，会把问答五节撑成第二套格式规范。否掉为踩坑单建 skill：一种文档开一个 skill，固定上下文开销比省下的麻烦大。
+
+## ADR-0036 · 2026-12-15 · team 收进模型表、退役无头 CLI 派活，验收改三级
+
+原先 Cursor 模型表在项目 `.cursor/rules/team-cursor.mdc`（常驻注入），DSH 表在 `~/.agents/team-dsh.md`，派活靠 `dsh-task.cmd` 起无头 DSH。实践中无头派活一次 7–16 分钟且卡住主会话，已被否决；两张表与 skill 正文、项目 `AGENTS.md` 四处抄同一批规矩，出现过时模型名与互相矛盾的条文；收活只看哈希、HTTP、字节，布局错要等用户看页才发现。决定：
+
+- 路由表收进 `harness-team/references/team-cursor.md` 与 `team-dsh.md`，按 harness 各读一份；子代理一律用会话内子代理工具，不起无头 CLI。
+- 新增任务说明契约（原 `references/contract.md`）：任务说明必填参数来源与可判定的完成标准；2026-12-17 并入 `harness-team/SKILL.md`，见 ADR-0037。
+- 验收分三级：落盘、规则检查脚本、`playwright-cli` 无头截图；打回两次后升档，第三次停手报用户。
+- 新教训优先落成项目检查脚本规则，不往正文加一次性禁令。
+- 旧表、`dsh-task`、`verify-team`、`clis.md`、`windows.md`、`setup.md`、`limits.md` 移进 `backup/team-headless-cli/`；项目专属事实留在项目 `AGENTS.md`。
+
+否掉留一个三行常驻规则指向 team：`session-bootstrap` 与项目 `AGENTS.md` 已指向 team，常驻规则是第三处入口。否掉保留无头 CLI 作备选：留着就会被用，且与“不挡主会话”冲突。
+
+## ADR-0037 · 2026-12-17 · team 任务说明契约并回 SKILL.md
+
+任务说明契约（角色提示词、改动点、布局框图、参数来源、读取范围、只许改、完成标准、报告）是所有 harness 每次派活都要用的通用约定，不再单独放在 `references/contract.md`；并入 `harness-team/SKILL.md` 的「任务说明契约」一节并删掉原文件。`team-cursor.md` / `team-dsh.md` 只保留各自的路由、工具与 harness 特有规则。角色提示词继续放在 `prompts/` 按角色引用。
+
+否掉继续留 `references/contract.md`：通用规则多一层入口，容易与 SKILL 两处维护、发生漂移。
+
+## ADR-0038 · 2026-12-17 · 跨会话的阶段团队交接归 harness-team
+
+换团队时要交清尚未收活的产物、验收证据和下一批的开工条件，新团队还要核对实际拿到的工作区。交出与接手由 `harness-team` 按需处理，交付位置和保留期限遵循项目约定，不套用固定交接文件名或整仓运维模板。单人会话接续与整个项目移交仍按 ADR-0035 归 `session-tools`。
+
+# 已废止
+
+不是现行法，结论以「现行」为准。原条目无 ADR 编号的保留日期与标题，不补造编号。
+
+## 2026-11-27 · 改动入库曾经单独一份 git-change
+
+- **背景**：工作区怎么开短分支、直推、合进基准分支、删短分支、用中文写说明，曾单独一份 `git-change`；会话索引 harness 的 Git 节只管命令怎么跑。
+- **废弃原因**：这套约束只对生产 Web 项目成立，和 `web-production-pack` 是同一批仓。拆开会让人先找错入口。后继 ADR-0032。
+
+## 2026-11-04 · 结构说明曾经并入 project-docs
+
+- **背景**：ADR-0005 把「用最小视图讲清结构」从独立 `show-me` 收进 `project-docs`，现状图落 `docs/overview.md`。
+- **废弃原因**：`overview.md` 与 `architecture.md`、`archify` 产物三处都在讲结构。画图统一归 `archify`，结构说明成为它的一节。后继 ADR-0035。
+
+## 2026-10-01 · 前端入口曾经是 self-frontend
+
+- **背景**：工作树顶层只留 `self-frontend`，下面收 `self-react` / `web-clone`；入口文件叫 `BODY.md`，避免 Cursor 递归扫描嵌套 `SKILL.md`。
+- **废弃原因**：整份从工作树退役，材料后来也不再保留。后继 ADR-0019。
+
+## 2026-10-01 · 浏览器入口曾经是 self-spyder
+
+- **背景**：`playwright-cli` 收到 `self-spyder/` 下，顶层只留薄入口。
+- **废弃原因**：多一层只分流、无额外判据，占固定上下文。后继 ADR-0015。
+
+## 2026-10-07 · 桌面壳曾经进工作树为 self-desktop-ui
+
+- **背景**：窗口、托盘、材质等壳层与页面前端分开，单独立一份 skill。
+- **废弃原因**：与 `self-frontend` 一并退出工作树。现仅 `preinstall/self-desktop-ui` 待审，不进工作树。后继 ADR-0019。
+
+## 2026-10-08 · 操作规范不再按「改文件 / Git」分家
+
+- **背景**：曾把 harness 操作细则拆成两份并列文件——按 `AGENT` 分节的文件操作，与独立的 git 流程。
+- **原因**：细则的读者是当轮那个 harness，放通用层等于让三个 harness 互相读对方的命令。
+- **做法**：改成按 harness 自包含的三份，每份同一套六块。
+- **废弃原因**：分家让 git 与文件操作各占一页，一个会话常要读两份才拼得出全貌。后继 ADR-0011。
+
+## 2026-10-12 · code-principles 去 self- 前缀
+
+- **背景**：`self-code-principles` 改名为 `code-principles`，13 条正文当时仍在工作树。
+- **废弃原因**：随后整份退役，材料已不保留。后继 ADR-0028。

@@ -1,13 +1,11 @@
 ---
 name: project-docs
 description: >
-  项目文档。管仓库里 CONTEXT、adr.md、architecture.md、pipelines.md、system-draft.md、todo.md、README、AGENTS.md、DESIGN.md 什么时候建、什么时候读、什么时候改、什么时候必须照做。
-  写或改根目录 README、用户嫌 README 难读时必读 README 人读写法。
-  写或改 docs/system-draft.md、还没确定要哪些模块先搭框架时必读系统结构草稿写法。
-  写或改 docs/todo.md、待办方向时必读 todo 写法。
-  讨论术语、写目标架构、定这个项目给 AI 的规矩、改启动方式或 UI 规范时用。
-  写代码若改了规范名称、决策、模块状态、主流程实现细节、端口入口或这个项目的禁令，同一轮改对应文件，不要攒着不改到下轮。
-  触发词：项目文档、CONTEXT.md、ADR、architecture.md、pipelines.md、todo.md、待办、目标架构、系统结构草稿、模块目录位置、术语、使用指南。不是笔记库。需求未对齐时先做拷问式访谈。不要一决策一个 ADR 文件。可交互分析面板走官方 canvas。
+  项目文档：管仓库里 CONTEXT、ADR、architecture.md、pipelines.md、
+  system-draft.md、todo.md、README、AGENTS.md、DESIGN.md 的建、读、改与必须照做。
+  写或改这些文档、讨论术语、定目标架构或系统结构草稿、改启动方式或 UI 规范时用；
+  触发词：项目文档、CONTEXT.md、ADR、architecture.md、pipelines.md、todo.md、
+  待办、目标架构、模块目录位置、术语、使用指南。不是笔记库；需求未对齐先做拷问式访谈。
 ---
 
 # 项目文档
@@ -20,7 +18,7 @@ description: >
 
 **用**：讨论术语；写或编辑下面「文档表」里的任何文件；多入口 / 多模块 / 对照实验环境动手前写目标架构；模块还没定时先搭系统结构草稿。项目里已有这些文件之一，且本轮代码改了规范名称、为什么、模块、启动方式、这个项目给 AI 的禁令或主流程实现细节。
 
-**不用**：只读词、查定义；笔记库文；画结构图、调用链、数据流（走 `archify`）；写会话交接、项目交接、抽面试题、记工程踩坑（走 `session-tools`）。单文件脚本不必建目标架构文档和 UI 文档。
+**不用**：只读词、查定义；笔记库文；画结构图、调用链、数据流（走 `archify`）；写会话交接、项目交接、抽面试题、记工程踩坑（走 `session-tools`）；可交互分析面板走官方 canvas。单文件脚本不必建目标架构文档和 UI 文档。
 
 完成标准：本轮若改了某份文档所管的事，对应文件在同一轮已改。不把「下轮规范再改文档」当成完成。本轮写或改根目录 `README.md` → 已按 [README-FORMAT.md](./README-FORMAT.md) 过一遍；`docs/adr.md` → [ADR-FORMAT.md](./ADR-FORMAT.md)；`docs/architecture.md` → [ARCHITECTURE-FORMAT.md](./ARCHITECTURE-FORMAT.md)；`docs/system-draft.md` → [SYSTEM-DRAFT-FORMAT.md](./SYSTEM-DRAFT-FORMAT.md)。
 
@@ -35,7 +33,7 @@ description: >
 | `AGENTS.md` | AI 在这个项目不许做什么、例外在哪 | 全局 skill 管不到的项目禁令出现 | 新禁令拍板；某类检查的目录位置定下来 | 抄全局 skill；没有例外建空文件 |
 | `DESIGN.md` | 界面长什么样 | UI 超过单页问答，或用户要定视觉规范 | 设计 token 或基础交互变了 | 单页问答为「完整」建设计系统 |
 | `docs/system-draft.md` | 系统大概由哪几块组成、前端大概哪些页面、后端大概哪些模块 | 模块还没定，先搭认知框架 | 想到新块、新页面、新步骤，在对应节加一小块 | 函数签名、表字段、接口参数、配置取值 |
-| `docs/architecture.md` | 目标态有哪些模块、哪些明确不做 | 多入口 / 多模块 / 对照实验，动手写代码之前 | 核心功能、模块清单、不做变了；模块状态变了 | 另建 `PROJECT-SPEC.md`；把现状图、主流程逐步实现抄进来 |
+| `docs/architecture.md` | 目标态有哪些模块（前端模块、后端模块，有哪边写哪边）、哪些明确不做 | 多入口 / 多模块 / 对照实验，动手写代码之前 | 核心功能、前端或后端模块清单、不做变了；模块状态变了 | 另建 `PROJECT-SPEC.md` / `architecture-frontend.md` / `architecture-backend.md`；把页面清单、主流程逐步实现抄进来 |
 | `docs/adr.md` | 现在为什么这样选 | 第一条难逆转、没上下文会费解、有真实备选的决策 | 只追加；旧条按删除 / 挪到已废止 / 重写三种动法 | 一决策一个文件；把冲突旧条留在现行节 |
 | `docs/pipelines.md` | 一条主流程每一步落在哪、上限多少 | 主流程能按层讲清，且细节会撑大 `architecture.md` | 判定、上限、字段落点变了；节点名变了 | 抄模块树、`.env.example`、OpenAPI；写「原来 / 现在」对照 |
 | `docs/todo.md` | 这一阶段接下来做什么 | 已有 `architecture.md`，出现第一条方向 | 人点名「下一步」；Agent 只勾选与补方向 | 写明确不做；一条写成验收计划；未点名就按清单改代码 |
@@ -147,4 +145,4 @@ flowchart TD
 
 ### 目标架构先行
 
-多入口 / 多模块 / 对照实验环境：动手写代码之前先有 `architecture.md` 的核心功能、核心模块、暂时或明确不做。多个系统组合**分开**写架构，除非写的是系统之间怎么通信。第一条可跑通路径不是设计终点。目录怎么摆见 Python 仓库结构规范（邻域入口：`python-standard-coding` → `references/prd-fastapi.md`）。有 UI 文档时，改界面先读 `DESIGN.md`。
+多入口 / 多模块 / 对照实验环境：动手写代码之前先有 `architecture.md` 的核心功能、核心模块、暂时或明确不做。有前端写前端模块，有后端写后端模块，没有的节不建。多个系统组合**分开**写架构，除非写的是系统之间怎么通信。第一条可跑通路径不是设计终点。目录怎么摆见 Python 仓库结构规范（邻域入口：`python-standard-coding` → `references/prd-fastapi.md`）。有 UI 文档时，改界面先读 `DESIGN.md`。
