@@ -28,6 +28,6 @@ description: >
 
 - 新对话开场、全程硬约束 → 会话索引（禁止改它）
 - 分析上游/本地 skill、写 analyse 报告 → skill 分析报告
-- 记这个项目决策/术语/目标架构 → 写 `CONTEXT.md` / `docs/adr.md` / `docs/architecture.md`
-- 项目还没定要哪些模块、先搭结构框架 → 写 `docs/system-draft.md`
+- 记这个项目决策/术语/目标结构 → 写 `CONTEXT.md` / `docs/adr.md` / `docs/system-draft.md` / `docs/backend-architecture.md` / `docs/frontend-architecture.md` / `DESIGN.md`
+- 项目需要记页面结构、入口与走法或模块总览 → 写 `docs/system-draft.md`
 - 写笔记库 → 知识库文档

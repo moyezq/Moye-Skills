@@ -31,7 +31,7 @@ node <本目录>/bin/archify.mjs ...
 
 用户要看现状结构、模块边界、文件职责、一次改动的影响范围时，按「其它图种」那张表选一种：模块边界用 `architecture`，文件职责用 `tree`，改动范围在 `architecture` 的候选里用 diff 形态表达。只在对话里讲清就用伪代码、调用树或 Mermaid，不落盘。
 
-要留文件时交付到 `docs/architecture/`，文件名带场景：`overview.html`、`<模块名>-overview.html`。这类文件讲的是现状；目标态仍写在项目的 `architecture.md`，改现状图不改目标架构。
+要留文件时交付到 `docs/architecture/`，文件名带场景：`overview.html`、`<模块名>-overview.html`。这类文件讲的是现状；目标态仍写在项目的 `system-draft.md`、`backend-architecture.md`、`frontend-architecture.md`、`DESIGN.md`，改现状图不改目标结构。
 
 ## 画源码原型图
 

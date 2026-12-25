@@ -2,7 +2,7 @@
 
 会进产品链路的后端服务：层与模块怎么切、目录长什么样、接口怎么写、前后端同一个仓库怎么放。调研、验证用的最小服务不走本文，见 [service.md](./service.md)。
 
-配置文件、`.env`、`scripts/`、启动文件命名、依赖这些通用规则在 [project.md](./project.md)，对本文仍然生效。文档（README、ADR、`architecture.md`、`pipelines.md`、`todo.md`、系统结构草稿）归项目文档规范。
+配置文件、`.env`、`scripts/`、启动文件命名、依赖这些通用规则在 [project.md](./project.md)，对本文仍然生效。文档（README、ADR、`backend-architecture.md`、`pipelines.md`、`todo.md`、系统结构文档）归项目文档规范。
 
 完成标准：层与模块按数据流切、目录结构确定；接口落在模块的 `router.py` + `schema.py`；请求体是模型；启动文件只做四件事并写明 host 与 port；进程级资源在 `lifespan` 里建、路由从 `app.state` 取。
 
@@ -33,7 +33,7 @@ conf/
   config.yaml              # 各环境相同的公共常量
 .env  .env_example
 docs/                      # 架构、ADR、术语、待办方向（写法规矩归项目文档规范）
-  architecture.md
+  backend-architecture.md
   todo.md                  # 本阶段打算做的方向
 data/                      # 脚本与服务的输入产出（见 script.md）
   source/  result/  lancedb/

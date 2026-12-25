@@ -51,7 +51,7 @@ description: >
 
 单文件脚本、爬虫字段、已有项目的局部选型：不必走这一节，用上面的普通前沿即可。
 
-代码项目目标架构写进 `docs/architecture.md`；目录怎么摆见 `python-standard-coding` 的 `references/project.md`。知识库文的目录落点是笔记路径，不建 `architecture.md`。
+代码项目的目标结构：页面结构与后端模块总览写 `docs/system-draft.md`，后端展开写 `docs/backend-architecture.md`，前端架构写 `docs/frontend-architecture.md`，页面级 UI 与交互规格写 `DESIGN.md`；目录怎么摆见 `python-standard-coding` 的 `references/project.md`。知识库文的目录落点是笔记路径，不建 `backend-architecture.md`。
 
 ## 分工：事实归 AI，决策归用户
 
@@ -70,7 +70,7 @@ description: >
 
 结晶了就写。按产物落盘，写法细则由 catalog 对应 skill 够到，不要把细则抄进本文件。
 
-- 代码项目：写 `CONTEXT.md`、`docs/adr.md`、`docs/architecture.md`、`README.md`、`AGENTS.md`；模块还没定先写 `docs/system-draft.md`。主流程实现细节写 `docs/pipelines.md`；要在对话里讲清结构用伪代码或 Mermaid，要留可视化文件走 `archify`。
+- 代码项目：写 `CONTEXT.md`、`docs/adr.md`、`README.md`、`AGENTS.md`；页面结构与后端模块总览写 `docs/system-draft.md`，后端展开写 `docs/backend-architecture.md`，前端架构写 `docs/frontend-architecture.md`，页面级 UI 与交互规格写 `DESIGN.md`。主流程实现细节写 `docs/pipelines.md`；要在对话里讲清结构用伪代码或 Mermaid，要留可视化文件走 `archify`。
 - 笔记库文：写库文档；新建或改结构时读写法框架。
 - 两处都要沉淀时两边都写。
 

@@ -4,15 +4,22 @@
 
 工具集：`read` / `write` / `edit` / `grep` / `glob` / `pwsh`。PowerShell 内建始终可用。
 
+**§1 是每次调用工具前的检查，不是读过就结束的背景知识。** 读文本用 `read`、找内容用 `grep`、每条 `pwsh` 开头先设 `[Console]::OutputEncoding=[Text.Encoding]::UTF8`；选错工具即使结果正确，也按本步未完成处理。
+
 ## 1. 读文件与列目录
 
 - 找文件名 → `glob`：`path` 给最小父目录，pattern 收窄（`src/**/*.ts`）。
-- 找内容 → `grep`；要看上下文再 `read` 命中文件。
-- 读文件 → `read`，长文件用 `offset` / `limit` 接着读。
+- 找内容 → `grep`；不要用 `Select-String` 代替。要看上下文再 `read` 命中文件。
+- 读文件 → `read`，长文件用 `offset` / `limit` 接着读。**读 Markdown、源码、配置只用 `read`；不要用 `Get-Content`、`cat`、`sed`、`head`、`tail`。**
 - 要清单 / 媒体 / 二进制 / 刚落盘的文件 → `Get-ChildItem -LiteralPath <父目录>`。
 - 工具输出被截断时会给出一个 spill 路径 → 用 `read` 或 `grep` 那个文件取全量。
-- 每条 `pwsh` 命令前先 `[Console]::OutputEncoding=[Text.Encoding]::UTF8`（管控制台回显）。子进程 python 的中文输出**不归它管**——只设它、不设 §3 的 `$env:PYTHONUTF8='1'`，落盘与回显照旧乱码。
+- 每条 `pwsh` 命令的**第一条语句**先设 `[Console]::OutputEncoding=[Text.Encoding]::UTF8`（管 PowerShell 自身回显）；命令里有 python 子进程输出时，还要设 §3 的 `$env:PYTHONUTF8='1'`。两者分管不同输出，**只设一个仍会乱码**。
+- 不要为了少一次工具调用，把列目录、读文本、搜内容混进同一条 `pwsh`；三类分别用 `Get-ChildItem`、`read`、`grep`。
 - 不要用 Shell 反复 which 探命令；要知道有哪些命令，见会话索引 §1 第 5 步。
+
+✅ 读文本用 `read`，找内容用 `grep`；需要 `pwsh` 时命令开头先设 Console 编码。
+
+❌ 用 `Get-Content -Raw` 读 Markdown；用 `Select-String` 搜内容；只设 `$env:PYTHONUTF8` 不设 Console 编码；一条 `pwsh` 里列目录顺带读文件。
 
 ## 2. 改文件
 

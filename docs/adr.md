@@ -181,6 +181,8 @@ ADR-0025 之后 `project.md` 有十一条，其中六条各有更好的归属：
 
 ## ADR-0035 · 2026-12-08 · project-docs 收窄到九类文档；画图归 archify，交接与踩坑归 session-tools
 
+部分被 ADR-0039 替代（2026-12-21）：扩展文档职责与决策记录方式；画图、交接、踩坑的分工和不另建重复文档的约定仍有效。
+
 `project-docs` 原管 12 类文档，逐对检查后发现 5 处重复：`DOC-MAP.md` 与 `SKILL.md` 的文档地图表重复「建/读/改」；`history.md` 与 `adr.md` 都管「为什么」；`engineering.md` 是 `AGENTS.md` / `pipelines.md` 之外的第三份存档；项目交接文档 §5 复述 `architecture.md` 与 `adr.md`；`overview.md` 与 `architecture.md`、archify 产物都在讲「系统长什么样」。决定：
 
 - 画结构图、调用链、数据流、现状结构说明全部归 `archify`，删 `SHOW-FORMAT.md`，其落盘路径并入 archify 的「结构说明」一节。
@@ -215,6 +217,72 @@ ADR-0025 之后 `project.md` 有十一条，其中六条各有更好的归属：
 ## ADR-0038 · 2026-12-17 · 跨会话的阶段团队交接归 harness-team
 
 换团队时要交清尚未收活的产物、验收证据和下一批的开工条件，新团队还要核对实际拿到的工作区。交出与接手由 `harness-team` 按需处理，交付位置和保留期限遵循项目约定，不套用固定交接文件名或整仓运维模板。单人会话接续与整个项目移交仍按 ADR-0035 归 `session-tools`。
+
+## ADR-0039 · 2026-12-21 · 开发前的业务场景与需求基线归 project-docs
+
+状态：Accepted（已接受）。用户确认覆盖原有九类文档、补需求基线和跨文档检查。部分替代 ADR-0035 的职责范围与历史记录约定。
+
+背景与问题：按页面逐项记录现行决定，无法从一个新入口查到它挑战了哪些角色、权限和共享数据假设。只扩充 ADR 模板仍会遗漏尚无设计方案的业务问题；为每个阶段各建一份清单又会重复维护相同规则。
+
+决定：在 `project-docs` 内按业务场景维护需求基线，再把架构取舍及后果记入 ADR。沿用 `docs/adr.md` 入口，允许按需分文件；提议与生效结论分开，保留被替代的决定和替代范围。
+
+后果：已有项目不必批量迁移。规则改变时要逐处核对受影响的文档；存在未决问题时，区分暂停的正式实现与可以继续的原型验证。
+
+验证：给出跨角色的入口变化，能追到需求、受影响的路径、决策状态和验收结果；只改变一项结论时，其他仍有效的约定可查。
+
+## ADR-0040 · 2026-12-22 · system-draft 是页面结构的顶层依据
+
+状态：Accepted（已接受）。用户确认 system-draft 优先于 README 与 DESIGN 等展开文档；页面内组件仍归 DESIGN。
+
+部分被 ADR-0041 替代（2026-12-22）：system-draft 改为长期顶层，页面规格并入 DESIGN.md；页面结构优先关系仍有效。
+
+背景与问题：README.md、DESIGN.md 与 system-draft.md 都会写到页面与入口。职责重叠时，Agent 常拿 README / DESIGN 或已实现的原型反过来质疑草稿的页面树。
+
+决定：页面结构、入口、页面层级、访问状态与角色分支、页面间走法以 `system-draft.md` 为准，优先于 `README.md`、`DESIGN.md`、页面规格和原型文档。它们只展开草稿的相应范围，不能新增、删除或改名页面，不能改入口、页面层级、状态分支与走法。业务规则与验收仍以 `requirements.md` 为准；结构冲突先改草稿，再同步下游。规则写在 `skills/project-docs/SYSTEM-DRAFT-FORMAT.md` 的「地位与边界」。
+
+后果：README 与 DESIGN 不能另定页面树；冲突时改下游。草稿不写路由、文件名、原型引用与单页组件，避免把下游细节带回结构层。
+
+验证：只看 README.md 与 DESIGN.md 都查不到独立的一套页面树；按草稿能指出页面、入口与走法，冲突时按「地位与边界」判。
+
+## ADR-0041 · 2026-12-22 · system-draft 长期顶层；后端归 architecture、前端归 DESIGN；文档表唯一权威
+
+状态：Accepted（已接受）。用户确认四项：去除 system-draft 的临时草稿定位；system-draft 保留模块总览，architecture 展开后端，DESIGN.md 展开前端；单页细节和页面规格归 DESIGN.md；SKILL.md 明确唯一权威。
+
+部分被 ADR-0042 替代（2026-12-22）：前端架构独立到 `docs/frontend-architecture.md`，DESIGN 只保留设计系统与页面级 UI、交互规格；其余决定仍有效。
+
+背景与问题：system-draft 同时被写成“模块边界未定时的草稿”和“顶层结构文档”，何时该存在、谁维护模块总览反复被质疑；architecture 与 system-draft 都写模块，页面细节散在 system-draft、DESIGN 和未定义的页面规格里；skill 与项目自己的文档索引各写一部分优先级。
+
+决定：`docs/system-draft.md` 是长期维护的顶层结构文档，写服务分类、入口、页面层级与走法、后端模块总览，不因 architecture 或 DESIGN 建立而退役。`docs/architecture.md` 只展开后端模块边界、数据归属、依赖与协作；`DESIGN.md` 展开前端的页面规格、页面路由、字段、组件、状态、页内交互、前端模块与共用界面；页面规格与单页细节并入 `DESIGN.md`。`SKILL.md` 的文档表与「文档权威」是职责与冲突裁决的唯一权威，项目自己的文档索引与 `AGENTS.md` 只能增补。业务规则与验收仍以 `requirements.md` 为准。
+
+后果：`ARCHITECTURE-FORMAT.md` 不再要求前端模块；`SYSTEM-DRAFT-FORMAT.md` 去掉“模块未定才建”的约束与页内字段示例；`DESIGN.md` 从共用界面扩为前端展开；既有项目的 architecture.md、DESIGN.md 与文档索引需要按此迁移。
+
+验证：system-draft 不含路由、页面规格、规则数值和原型引用；architecture 不含前端模块、页面树和页面规格；DESIGN 含页面规格与路由；SKILL.md 文档表能唯一回答每类事项，项目文档索引不再另排一套职责。
+
+## ADR-0042 · 2026-12-22 · 前端架构独立 docs/frontend-architecture.md；DESIGN 只负责设计系统与页面级 UI、交互规格
+
+状态：Accepted（已接受）。用户确认前端架构独立一个文档专门处理；DESIGN 负责设计系统与页面级 UI、交互规格。
+
+文件名被 ADR-0043 调整（2026-12-22）：`docs/architecture.md` 更名为 `docs/backend-architecture.md`；职责不变。
+
+背景与问题：把前端模块边界、路由、状态 / 数据和页面级 UI 都放进 DESIGN.md，会把界面设计与前端架构混在一份，DESIGN 语义过宽，前端架构没有独立归属；页面规格仍需 DESIGN 专管。
+
+决定：新增 `docs/frontend-architecture.md`，只写前端模块边界、路由与页面框架、状态 / 数据 / 接口边界、前端依赖与实现约束；`DESIGN.md` 只写设计系统与页面级 UI、交互规格（字段、组件、页面内状态、交互与反馈），不再拥有前端模块边界与页面路由。`system-draft.md` 继续做页面结构 / 入口 / 走法与后端模块总览，`architecture.md` 继续做后端展开。`SKILL.md` 的文档表与「文档权威」加入新文档并保持唯一权威。
+
+后果：新增 `FRONTEND-ARCHITECTURE-FORMAT.md`；`ARCHITECTURE-FORMAT.md` 与 `SYSTEM-DRAFT-FORMAT.md` 中的前端引用改指新文档；既有项目要把 DESIGN.md 里的前端模块与路由迁到 `docs/frontend-architecture.md`。
+
+验证：system-draft 不含页面 UI 规格或前端模块细节；frontend-architecture 含模块、路由、状态 / 数据边界；DESIGN 含设计系统与页面级 UI、交互规格，不含前端模块边界与路由；文档表能唯一回答每类事项。
+
+## ADR-0043 · 2026-12-22 · 后端架构文档改名 backend-architecture.md
+
+状态：Accepted（已接受）。用户确认负责后端的 `architecture.md` 重命名为 `backend-architecture.md`。
+
+背景与问题：架构文档已经拆成后端的 `docs/architecture.md` 与前端的 `docs/frontend-architecture.md`。`architecture.md` 只写后端，名字不再表明这一边界，新的合作者容易把它当成整个系统或前后端混合的架构文件。
+
+决定：`docs/architecture.md` 更名为 `docs/backend-architecture.md`，职责不变（后端模块边界、数据归属、依赖与协作）；`skills/project-docs/ARCHITECTURE-FORMAT.md` 同步改名为 `BACKEND-ARCHITECTURE-FORMAT.md`，其引用改为新文件名。现行 skill 与文档引用一并更新。历史 ADR 中保留当时的 `architecture.md` 名称，不作为现行名称。
+
+后果：其它 skill 的项目文档指针改为 `docs/backend-architecture.md`；已有项目要把 `docs/architecture.md` 移到新名并更新文档索引；旧名只留给历史记录。
+
+验证：project-docs 的文档表、格式文件、文档权威与相邻 skill 不再指向 `docs/architecture.md`；`BACKEND-ARCHITECTURE-FORMAT.md` 可达；skill 与仓库校验通过。
 
 # 已废止
 

@@ -70,5 +70,5 @@ disable-model-invocation: true
 |---|---|
 | 开场环境、报成果形状、跑法可观测 | 会话索引 |
 | 动手前拷问需求 | 拷问式访谈 |
-| 术语 / ADR / 目标架构怎么写 | 写 `CONTEXT.md` / `docs/adr.md` / `docs/architecture.md` |
+| 术语 / ADR / 目标结构怎么写 | 写 `CONTEXT.md` / `docs/adr.md` / `docs/system-draft.md` / `docs/backend-architecture.md` / `docs/frontend-architecture.md` / `DESIGN.md` |
 | 本模式：白话讲一项 → 做一项 | 本文件 |

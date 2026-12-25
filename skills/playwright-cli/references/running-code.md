@@ -20,6 +20,13 @@ playwright-cli run-code --filename=./my-script.js
 代码必须是单个函数表达式，外层会包 `(...)` 再求值。
 不支持 import/export/require 语法。
 
+## 脚本卫生
+
+- 页面里的 `document` / `window` 只在 `page.evaluate` 内访问；run-code 外层直接访问会抛 `document is not defined`。
+- 登录页、原型、预览层的语言与按钮文案会变：先查快照或真实 DOM，用稳定的 role / label / test id；不假设默认语言或「填样例」按钮一定存在。
+- 脚本与截图用绝对路径并先确认目录存在；脚本报错先修脚本再重跑，不把脚本错误记成产品失败。
+- 走查用命名会话，结束 `close`；截图与临时文件写到仓库外或已 ignore 的目录。
+
 ## 地理位置
 
 ```bash

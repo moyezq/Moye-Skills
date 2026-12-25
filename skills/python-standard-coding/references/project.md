@@ -2,7 +2,7 @@
 
 新建或整理项目之前先读这一份：配置文件放哪、`.env` 放哪、`scripts/` 收什么、启动文件怎么命名、工具函数放哪。
 
-项目怎么分层、目录树长什么样、接口怎么写、前后端同一个仓库怎么放，见 [prd-fastapi.md](./prd-fastapi.md)。环境与依赖（conda 还是 uv、依赖写在哪）见 [env.md](./env.md)。调研用的最小服务见 [service.md](./service.md)；单文件脚本见 [script.md](./script.md)；函数与数据模型怎么写见 [function.md](./function.md)。**文档**（README、`CONTEXT.md`、ADR、`architecture.md`、`pipelines.md`、`todo.md`、系统结构草稿）什么时候建、写在哪、怎么写，归项目文档规范；结构图与调用链走 `archify`。
+项目怎么分层、目录树长什么样、接口怎么写、前后端同一个仓库怎么放，见 [prd-fastapi.md](./prd-fastapi.md)。环境与依赖（conda 还是 uv、依赖写在哪）见 [env.md](./env.md)。调研用的最小服务见 [service.md](./service.md)；单文件脚本见 [script.md](./script.md)；函数与数据模型怎么写见 [function.md](./function.md)。**文档**（README、`CONTEXT.md`、ADR、`backend-architecture.md`、`pipelines.md`、`todo.md`、系统结构文档）什么时候建、写在哪、怎么写，归项目文档规范；结构图与调用链走 `archify`。
 
 完成标准：新建或改目录时下面每条都套上。
 

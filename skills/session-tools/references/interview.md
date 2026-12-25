@@ -10,7 +10,7 @@
 
 **不用**：
 
-- 记这个项目为什么选这个开关、文件放哪 → 写 `CONTEXT.md` / `docs/adr.md` / `docs/architecture.md`
+- 记这个项目为什么选这个开关、文件放哪 → 写 `CONTEXT.md` / `docs/adr.md` / `docs/backend-architecture.md`
 - 写笔记库主题文 → 知识库文档
 - 动手前对齐需求 → 拷问式访谈
 
