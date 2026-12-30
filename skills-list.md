@@ -2,7 +2,7 @@
 
 | Skill | 一句话 |
 |-------|--------|
-| `session-bootstrap` | 会话索引：开场八步（判 Agent / 系统 / skill 根目录、系统命令白名单、conda 环境、生产项目清单、按 Agent 读 harness 操作规范）、全程约束、输出要求 |
+| `session-bootstrap` | 会话索引：开场七步（判 Agent / 系统 / skill 根目录、系统命令白名单、conda 环境、按 Agent 读 harness 操作规范）、全程约束、输出要求 |
 | `session-tools` | 本轮会话四件事：自检（操作/token/skill 加载）、单人换会话交接与整个项目移交、工程踩坑、可迁移面试题 |
 
 ## Python 与项目
@@ -32,7 +32,6 @@
 | `research-survey` | 调研类文档：一文一问、通用先于特例、先看结论、来源可点 |
 | `plain-todo` | 白话讲清一项待办再执行（`/plain-todo`）；与 grill 分工：grill 对齐需求，本项推进清单 |
 | `project-docs` | 开发前梳理业务场景、需求基线与架构取舍；维护术语、ADR、系统结构、后端架构、前端架构、主流程、前端页面规格与界面、执行限制、使用指南和待办，核对跨文档影响 |
-| `web-production-pack` | 特定项目才遵循的生产 Web 约束包（JWT / Nginx / 数据隔离 / 改动入库）；开场读项目清单，路径命中或点名才用（`/web-production-pack`） |
 | `project-refactor` | 按文档、旧源码或第三方源码审查重构 / 复现取用：先钉对照点、两条线分开报；已能跑的不擅自删 |
 
 ## 工具

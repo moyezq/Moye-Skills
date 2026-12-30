@@ -171,6 +171,31 @@ def test_unique_email_constraint(db_session):
         db_session.commit()
 ```
 
+按目录拆分自动夹具：根 `conftest.py` 只放显式夹具，`tests/api`、`tests/integration` 在自己的 `conftest.py` 里用 autouse 包装，`tests/unit` 不引用 DB 夹具；只依赖 Redis 的用例自带 flush。
+
+```python
+# tests/conftest.py —— 显式夹具，不加 autouse
+@pytest.fixture
+def db_session():
+    ...  # 连测试库；yield 后回滚或关会话
+
+# tests/integration/conftest.py（tests/api/conftest.py 同理）—— 只有这些目录自动清库
+@pytest.fixture(autouse=True)
+def _clean_db(db_session):
+    ...  # 每个测试开始前清一次；结束后不再重复清
+    yield
+
+# tests/unit/ 不加载 db_session：不连库、不迁移、不清理
+
+# tests/integration/test_cache.py —— Redis-only 用例自带的 flush
+@pytest.fixture(autouse=True)
+def _flush_redis(redis_client):
+    redis_client.flushdb()
+    yield
+```
+
+不要用 session 级 autouse 去迁就整个 `tests/`：它在会话开始就迁移或清库，纯单测也跟着付启动成本。
+
 参数化夹具让同一个测试跑多套后端：
 
 ```python

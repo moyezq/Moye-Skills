@@ -1,6 +1,6 @@
 # dsh 操作规范
 
-会话索引 §1 第 8 步按 `AGENT` 读本文件：`AGENT` = `dsh` 时读这一份，别读另外两份。以下都是本机实测过的做法。
+会话索引 §1 第 7 步按 `AGENT` 读本文件：`AGENT` = `dsh` 时读这一份，别读另外两份。以下都是本机实测过的做法。
 
 工具集：`read` / `write` / `edit` / `grep` / `glob` / `pwsh`。PowerShell 内建始终可用。
 
@@ -13,6 +13,9 @@
 - 读文件 → `read`，长文件用 `offset` / `limit` 接着读。**读 Markdown、源码、配置只用 `read`；不要用 `Get-Content`、`cat`、`sed`、`head`、`tail`。**
 - 要清单 / 媒体 / 二进制 / 刚落盘的文件 → `Get-ChildItem -LiteralPath <父目录>`。
 - 工具输出被截断时会给出一个 spill 路径 → 用 `read` 或 `grep` 那个文件取全量。
+- **大文档先定位再分段读**：超过 200 行或 20KB 的文件（长规范、长日志、长记录）不整篇读。先读开头 40–80 行的目录 / 摘要 / 结论，再用 `grep` 按标题、编号或关键词定位（输出 `path:line`），最后只对命中处用 `read` 的 `offset` / `limit` 读相关段落（单次 ≤80 行）。读到的内容已能回答当前问题就停，不为“看全”继续展开。
+- **长输出只留结论与关键行**：命令输出（测试结果、日志、diff、清单、网页正文）不要整段复述、整段塞进回复或上下文。只摘要结论、命中的关键行和必要原文（≤5 行，带来源 `文件:行号`）；确实要保留全量时落 `$env:TEMP` 下的临时文件，给路径并按需用 `read` / `grep` 取段落。
+- **用户贴来长文**：先说明要回答的具体问题，只取与问题相关的段落；不复述全文，不把全文转存进工作区或回复。用户坚持“整篇读 / 全文回贴”时，先说明会挤占上下文，给出摘要 + 关键段，或请用户给文件路径后按大文档规则分段读。
 - 每条 `pwsh` 命令的**第一条语句**先设 `[Console]::OutputEncoding=[Text.Encoding]::UTF8`（管 PowerShell 自身回显）；命令里有 python 子进程输出时，还要设 §3 的 `$env:PYTHONUTF8='1'`。两者分管不同输出，**只设一个仍会乱码**。
 - 不要为了少一次工具调用，把列目录、读文本、搜内容混进同一条 `pwsh`；三类分别用 `Get-ChildItem`、`read`、`grep`。
 - 不要用 Shell 反复 which 探命令；要知道有哪些命令，见会话索引 §1 第 5 步。
@@ -61,7 +64,7 @@ git -C "<仓库根目录>" -c credential.helper= -c $instead <fetch|pull --ff-on
 
 `commit` / `push` 仅用户明确要求时做，禁止 force，分叉只报告。要验证远端写路径（例如怀疑凭据或远端配置）时，只在 `probe/<时间戳>` 临时分支上做：`push --dry-run origin main:refs/heads/probe/<时间戳>` 零副作用；真要写就去掉 `--dry-run`，写完立刻 `push origin --delete probe/<时间戳>`。不碰 `main`、不 force、不改 remote 配置。
 
-本轮改动路径落在开场第 7 步读到的生产项目清单目录下，且用户要开分支、合并、删短分支、写提交或合并说明时，按 `web-production-pack` 的 Git 节做。本文件只管在这个 Agent 里怎么跑 git 命令。技能仓库「同步」仍走本节状态分派。
+本文件只管在这个 Agent 里怎么跑 git 命令。技能仓库「同步」仍走本节状态分派。
 
 ## 5. 权限与提权
 
@@ -100,6 +103,7 @@ git -C "<仓库根目录>" -c credential.helper= -c $instead <fetch|pull --ff-on
 - **停作业与中止一轮都只杀 pwsh 外壳，孙进程会活下来**（兜底）：`job_list` 显示 killed 而端口仍被占；被中止的 `pytest tests -q` 曾成孤儿、自旋一小时烧 3400s CPU，而同一命令正常 21s。每次停 job 或中止一轮后查一遍：`Get-Process python -ErrorAction SilentlyContinue | Select-Object Id,StartTime,CPU,Path`。
 - 收孤儿用 `Stop-Process -Force` 或 `psutil`；**别用 `taskkill`**——受限沙箱里实测 `ERROR: Access denied`，连自己刚起的子进程都杀不掉。
 - 按命令行模糊匹配杀进程会**连自己一起杀**：匹配串出现在你自己（或 pwsh）的命令行里时，先杀的就是自己（实测 exit 15、半轮探针白跑）。按 pid 精确杀；非要模糊匹配就把匹配串拼出来（`"dsh-probe-" + "marker"`），匹配时跳过自己与父进程的 pid。
+- **模型接口 500 / 503**：保留日志 `failure.message` 里的 `request_id` 原文（例：`Internal Server Error (request_id: 2921ea5a-c6cd-41bd-8c44-945113b3acf8)`），交给模型服务方排查。不要改写、截断或删掉该 ID；不要把上游 5xx 当成本地代码失败，也不要用整篇文档反复重放加重上下文。
 - 起服务（HTTP、向量、Vite）：起 → 验端口 → 测完立刻停，不常驻占端口。用户终端里已在跑的不要杀。
 - 杀进程前先认身份：`Get-Process` 看 `Path` 与 `StartTime`，`netstat -ano` 看监听端口的 PID，确认是自己的孤儿再杀。跨会话的进程在受限子进程里**可能列不出来**（实测别人会话起的 8030/8031 不在 `Get-Process` 里、在 `netstat -ano` 里）——列不出来时，监听端口的按 `netstat` 的 PID 判，别当成已退出。
 - **卡住的上限是分钟，不是"再试一次"**：一个活超过 **10 分钟**没有进展就停手汇报（卡在哪、还差什么、需要用户做什么），不写第二版下载器、不加第二层重试、不换协议再试。2026-10-25 为下 1.7GB 权重手写了三版并行下载器（无重试 → 大小校验误判"已完成" → 全量重下），白耗约 25 分钟。下载权重与大文件默认不做，见 §10。

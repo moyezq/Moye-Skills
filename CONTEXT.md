@@ -21,7 +21,7 @@ _Avoid_: 拿它指工作树, 把它当 skills 仓根
 _Avoid_: 写进 README 的盘符路径
 
 **仓对齐**：
-要对技能仓做 git 时，按会话索引第 8 步读的那份 harness 文档（`agent-dsh.md` / `agent-cursor.md` / `agent-codex.md`）里的 Git 一节执行。不是开场动作，不是刷新环境卡。生产项目清单内的仓按 `web-production-pack` 的 Git 节入库。
+要对技能仓做 git 时，按会话索引第 7 步读的那份 harness 文档（`agent-dsh.md` / `agent-cursor.md` / `agent-codex.md`）里的 Git 一节执行。不是开场动作，不是刷新环境卡。
 _Avoid_: 开场对齐, 开场探测, 日探测
 
 **基准分支**：
@@ -29,7 +29,7 @@ _Avoid_: 开场对齐, 开场探测, 日探测
 _Avoid_: 把 origin/HEAD 或 main 默认当生产, 主线（未定义时）
 
 **会话索引**：
-新对话开场必须加载的那一份 skill（`session-bootstrap`）。它是开场步骤、进程级硬约束、个人 skills 命令清单的同一份正文。开场读这一份。开场第 7 步读生产项目清单（`web-production-pack/scripts/_meta/projects.json`）。各 harness 的操作规范在 `session-bootstrap/` 下按 `AGENT` 各一份：`agent-dsh.md`、`agent-cursor.md`、`agent-codex.md`，开场第 8 步读对应那份。
+新对话开场必须加载的那一份 skill（`session-bootstrap`）。它是开场步骤、进程级硬约束、个人 skills 命令清单的同一份正文。开场读这一份。各 harness 的操作规范在 `session-bootstrap/` 下按 `AGENT` 各一份：`agent-dsh.md`、`agent-cursor.md`、`agent-codex.md`，开场第 7 步读对应那份。
 _Avoid_: 规范总览, 开场检查单, skills 总文档, session-tools, self-session-bootstrap（旧名）
 
 **session-tools**：
@@ -63,14 +63,6 @@ _Avoid_: 自定义 skill, 个人规范
 **skill-crud**：
 工作树顶层 skill：个人 skill 的增删改查（建 / 改 / 删 / 找）。入口 `SKILL.md` 认场景；细则在 `references/`。
 _Avoid_: self-skill-crud（旧名）
-
-**择入约束**：
-特定项目才遵循的生产 Web 红线，事实源是 `web-production-pack`。开场已读工作区生产项目清单，路径命中则用；仓内 `AGENTS.md` 点名、用户点名或手打 `/web-production-pack` 也用。清单外且未点名当不存在。
-_Avoid_: 公司规范（当用来单指这份包时）, 通用固定板块, opt-in-web-production, code-principles（当用来指这份包时）
-
-**web-production-pack**：
-工作树顶层 skill：择入约束的正文。JWT 双 Token、Nginx 统一入口、功能数据隔离、缓存 / 对象存储 / 异步任务 / 容器与上云、改动入库。适用项目名单在 `scripts/_meta/projects.json`，开场读一次。个人项目、脚本、技能仓、清单外且未点名的仓不用。
-_Avoid_: opt-in-web-production, 公司规范（当用来当 skill 名时）, git-change（旧名）
 
 **knowledge-base-design**：
 工作树顶层 skill：Markdown 知识库的设计、查阅、整理与书写。入口 `SKILL.md`；写法框架在 `references/writing.md`。

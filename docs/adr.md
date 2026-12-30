@@ -284,6 +284,12 @@ ADR-0025 之后 `project.md` 有十一条，其中六条各有更好的归属：
 
 验证：project-docs 的文档表、格式文件、文档权威与相邻 skill 不再指向 `docs/architecture.md`；`BACKEND-ARCHITECTURE-FORMAT.md` 可达；skill 与仓库校验通过。
 
+## ADR-0044 · 2026-12-30 · 退役 web-production-pack，项目只留 JWT 与连接池规则
+
+本仓删除 `web-production-pack`：`skills-list.md`、`CONTEXT.md`、`session-bootstrap` 的索引、术语、生产项目清单步与各 harness 回退句同轮清掉，开场由八步改回七步。生产项目不再引用该 skill；`oversea-video-consult-prod/docs/implementation-architecture.md` 负责其保留下来的 JWT 双 Token 与数据库连接池两条规则，其余内容不迁入。
+
+否掉继续保留全包：路径前缀、逐一功能一表、旁路缓存、对象存储等条款与本项目现行 `/api/v1`、模块数据归属或实际使用冲突/不适用；Git 短分支与自动 push 也未执行且与项目规则冲突。否掉把九块内容全部迁进项目文档：项目只需要 JWT 与连接池两条，其余已有自己的架构依据。
+
 # 已废止
 
 不是现行法，结论以「现行」为准。原条目无 ADR 编号的保留日期与标题，不补造编号。
